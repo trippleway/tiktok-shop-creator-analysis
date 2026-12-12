@@ -1,0 +1,7 @@
+metric,comparison,ratio_of_medians,ci90_low,ci90_high,interval_excludes_1
+gmv_per_follower,Nano / Micro,9.57,4.1,23.45,True
+gmv_per_follower,Micro / Mid,8.13,2.16,23.53,True
+gmv_per_follower,Nano / Mid,77.86,24.69,179.25,True
+gpm,Nano / Micro,1.6,1.11,2.62,True
+gpm,Micro / Mid,0.47,0.22,0.74,True
+gpm,Nano / Mid,0.75,0.38,1.16,False

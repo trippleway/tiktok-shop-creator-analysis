@@ -1,0 +1,4 @@
+window,x,y,n,spearman_rho,ci90_low,ci90_high
+"December, all 70",GMV / units,gmv_30d_usd,69,0.47,0.29,0.62
+"December, the 25 October sellers",GMV / units,gmv_30d_usd,25,0.11,-0.28,0.46
+"October, the 25 October sellers",GMV / units,gmv_30d_usd,24,0.62,0.31,0.82

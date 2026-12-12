@@ -1,0 +1,9 @@
+x,y,group,n,spearman_rho,ci90_low,ci90_high
+videos_30d,gmv_30d_usd,All main tiers,25,0.69,0.45,0.84
+videos_30d,gmv_30d_usd,Nano,12,0.8,0.46,0.92
+videos_30d,gmv_30d_usd,Micro,8,0.62,-0.01,0.96
+videos_30d,gmv_30d_usd,Mid,5,0.9,0.25,1.0
+videos_30d,gmv_per_video,All main tiers,24,-0.13,-0.47,0.25
+videos_30d,gmv_per_video,Nano,12,0.06,-0.49,0.62
+videos_30d,gmv_per_video,Micro,7,-0.75,-1.0,-0.21
+videos_30d,gmv_per_video,Mid,5,0.8,0.11,1.0

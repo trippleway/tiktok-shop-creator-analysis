@@ -1,0 +1,4 @@
+x,y,n,spearman_rho,ci90_low,ci90_high
+avg_product_price_usd,gmv_30d_usd,24,0.62,0.31,0.82
+avg_commission_rate,gmv_30d_usd,25,-0.04,-0.4,0.34
+avg_commission_rate,gmv_per_follower,25,0.0,-0.37,0.38

@@ -1,0 +1,4 @@
+top_pct_of_creators,n_creators,of_total_n,gmv_share,n_also_top_by_followers,ci90_low,ci90_high
+10,7,70,0.859,1,0.704,0.936
+20,14,70,0.967,2,0.909,0.991
+50,35,70,1.0,17,1.0,1.0

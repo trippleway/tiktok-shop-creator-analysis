@@ -1,0 +1,5 @@
+comparison,ratio_of_medians,ci90_low,ci90_high,interval_excludes_1
+tutorial_demo / unboxing_review,0.89,0.59,1.95,False
+performance_cover / unboxing_review,0.58,0.28,1.55,False
+lifestyle_skit / unboxing_review,1.35,0.36,1.97,False
+comparison / unboxing_review,3.68,0.71,7.84,False

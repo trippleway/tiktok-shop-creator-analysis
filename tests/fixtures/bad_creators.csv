@@ -1,0 +1,9 @@
+creator_handle,category,followers,gmv_30d_usd,video_gmv_30d_usd,live_gmv_30d_usd,items_sold_30d,videos_30d,lives_30d,total_video_views_30d,engagement_rate,avg_product_price_usd,avg_commission_rate,main_content_type,audio_gmv_share,seller_origin,data_source,collected_date,notes
+good_creator,audio_electronics,5000,1000,600,350,20,10,2,50000,0.05,50,0.15,mixed,0.8,local,fastmoss,2026-12-05,clean row
+,audio_electronics,20000,2000,1500,,30,12,0,80000,0.04,40,0.1,video,0.7,local,fastmoss,2026-12-05,missing handle
+negative_gmv,audio_electronics,30000,-500,,,10,5,0,,,,,video,0.6,unknown,fastmoss,2026-12-05,negative GMV
+percent_rate,audio_electronics,40000,3000,2500,,40,8,0,90000,0.05,30,15,video,0.9,local,fastmoss,2026-12-05,commission entered as percent
+split_too_big,audio_electronics,150000,1000,900,400,15,20,3,200000,0.03,60,0.2,mixed,0.75,cross_border,fastmoss,2026-12-05,video+live > total
+GOOD_CREATOR,audio_electronics,6000,800,800,,10,4,0,20000,0.06,80,0.12,video,0.55,local,fastmoss,2026-12-05,duplicate handle (case)
+abbrev_followers,audio_electronics,12.5K,700,700,,9,6,0,15000,0.02,25,0.1,video,0.65,local,fastmoss,2026-12-05,abbreviated number
+bad_enum,audio_electronics,250000,5000,5000,,100,30,0,500000,0.04,50,0.1,Video,0.6,overseas,tiktok,2026/12/05,bad enums and date

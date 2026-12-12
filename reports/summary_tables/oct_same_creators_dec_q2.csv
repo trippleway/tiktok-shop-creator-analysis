@@ -1,0 +1,4 @@
+metric,tier,n,median,q25,q75,ci90_low,ci90_high
+gmv_per_follower,Nano,12,3.6125,1.1346,8.4212,1.1667,7.9615
+gmv_per_follower,Micro,8,0.7322,0.3654,1.6288,0.3186,1.8386
+gmv_per_follower,Mid,5,0.0992,0.0259,0.3012,0.0032,0.3776

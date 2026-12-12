@@ -1,0 +1,5 @@
+group,gmv_window,n,top20pct_gmv_share,top20_ci90_low,top20_ci90_high,n_Nano,median_gmv_per_follower_Nano,n_Micro,median_gmv_per_follower_Micro,n_Mid,median_gmv_per_follower_Mid,nano_to_micro_ratio,nano_to_micro_ci90_low,nano_to_micro_ci90_high,nano_to_mid_ratio,nano_to_mid_ci90_low,nano_to_mid_ci90_high
+Main sample (holiday lists),Dec (last 28 days),70,0.75,0.67,0.792,24,1.6259,24,0.1699,22,0.0209,9.57,4.1,23.45,77.86,24.69,179.25
+"Main sample, October sellers",Oct 1-28,25,0.796,0.581,0.872,12,0.0914,8,0.015,5,0.008,6.12,1.19,57.04,11.39,1.65,281.24
+"October-list pool, audio share >= 0.5",Oct 1-28,19,0.89,0.664,0.93,9,0.6489,9,0.239,1,,2.71,0.93,20.19,,,
+"October-list pool, audio share >= 0.3",Oct 1-28,38,0.827,0.66,0.91,21,0.6489,16,0.3616,1,,1.79,0.27,5.52,,,

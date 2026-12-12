@@ -1,0 +1,4 @@
+tier,n,pooled_live_gmv_share,n_with_any_live_gmv,ci90_low,ci90_high
+Nano,12,0.43,1,0.0,0.649
+Micro,8,0.0,0,0.0,0.0
+Mid,5,0.002,1,0.0,0.022

@@ -1,0 +1,6 @@
+tier,n_listed,n_share_ge_0_5,n_share_ge_0_3,median_audio_share,n_in_main_sample
+Nano,49,9.0,21.0,0.268,0.0
+Micro,50,9.0,16.0,0.165,0.0
+Mid,50,1.0,1.0,0.03,1.0
+All main tiers,149,19.0,38.0,0.09,1.0
+Under 1K followers (no tier),1,,,,
