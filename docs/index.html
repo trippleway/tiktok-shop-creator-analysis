@@ -362,7 +362,7 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
   "use strict";
   var DATA = JSON.parse(document.getElementById("dashboard-data").textContent);
   var T = DATA.tables;
-  var WORKER_URL = "";
+  var WORKER_URL = "https://ask-creator-data.trippleway.workers.dev";
   var SVGNS = "http://www.w3.org/2000/svg";
   var TIERS = ["Nano", "Micro", "Mid"];
   var TIER_VAR = { Nano: "--tier-nano", Micro: "--tier-micro", Mid: "--tier-mid" };
