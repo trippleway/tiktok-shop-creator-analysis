@@ -188,6 +188,7 @@ def run() -> dict[str, pd.DataFrame]:
         "oct_source_agreement": source_agreement(octo),
         "oct_audio_share": audio_share_summary(sellers),
         "oct_q1_concentration": A.q1_with_ci(main),
+        "oct_q1_concentration_curve": A.concentration_curve(main),
         "oct_q2_efficiency_by_tier": _gpf_only(A.q2_with_ci(sellers)),
         "oct_q2_tier_ratios": _gpf_only(A.q2_tier_ratios(sellers)),
         "oct_q3_live_share_by_tier": A.q3_with_ci(sellers)[

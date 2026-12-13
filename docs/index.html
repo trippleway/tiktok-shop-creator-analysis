@@ -8,355 +8,604 @@
 <style>
 :root {
   color-scheme: light;
-  --page: #f9f9f9;
+  --page: #f4f5f7;
   --surface: #ffffff;
-  --ink: #191919;
-  --ink-2: #666666;
-  --grid: #e7e7e7;
-  --axis: #c2c2c2;
-  --border: rgba(11,11,11,0.10);
-  --hover: rgba(11,11,11,0.04);
+  --surface-2: #f8f9fb;
+  --ink: #15181d;
+  --ink-2: #5d636c;
+  --grid: #e8eaee;
+  --axis: #c4c8cf;
+  --border: rgba(16,24,40,0.09);
+  --hover: rgba(16,24,40,0.045);
+  --active: rgba(16,24,40,0.08);
+  --shadow: 0 1px 2px rgba(16,24,40,0.05), 0 1px 3px rgba(16,24,40,0.04);
   --tier-nano: #257de0;
   --tier-micro: #f47230;
   --tier-mid: #00b894;
   --all-creators: #6a4ce2;
+  --all-fill: rgba(106,76,226,0.12);
   --neutral-mark: #666666;
   --focus: #257de0;
+  --banner: #eef3fb;
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) {
     color-scheme: dark;
-    --page: #0b0b0b;
-    --surface: #191919;
-    --ink: #efefef;
-    --ink-2: #9c9c9c;
-    --grid: #303030;
-    --axis: #474747;
-    --border: rgba(255,255,255,0.10);
-    --hover: rgba(255,255,255,0.05);
-    --tier-nano: #338ced;
-    --tier-micro: #e76624;
-    --tier-mid: #00a888;
-    --all-creators: #9887ef;
-    --neutral-mark: #9c9c9c;
-    --focus: #338ced;
+    --page: #0f1011; --surface: #191919; --surface-2: #1f2021; --ink: #efefef; --ink-2: #a0a0a0;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10); --hover: rgba(255,255,255,0.05);
+    --active: rgba(255,255,255,0.09); --shadow: none;
+    --tier-nano: #338ced; --tier-micro: #e76624; --tier-mid: #00a888;
+    --all-creators: #9887ef; --all-fill: rgba(152,135,239,0.16); --neutral-mark: #9c9c9c; --focus: #338ced;
+    --banner: #1b2330;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #0b0b0b;
-  --surface: #191919;
-  --ink: #efefef;
-  --ink-2: #9c9c9c;
-  --grid: #303030;
-  --axis: #474747;
-  --border: rgba(255,255,255,0.10);
-  --hover: rgba(255,255,255,0.05);
-  --tier-nano: #338ced;
-  --tier-micro: #e76624;
-  --tier-mid: #00a888;
-  --all-creators: #9887ef;
-  --neutral-mark: #9c9c9c;
-  --focus: #338ced;
+  --page: #0f1011; --surface: #191919; --surface-2: #1f2021; --ink: #efefef; --ink-2: #a0a0a0;
+  --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10); --hover: rgba(255,255,255,0.05);
+  --active: rgba(255,255,255,0.09); --shadow: none;
+  --tier-nano: #338ced; --tier-micro: #e76624; --tier-mid: #00a888;
+  --all-creators: #9887ef; --all-fill: rgba(152,135,239,0.16); --neutral-mark: #9c9c9c; --focus: #338ced;
+  --banner: #1b2330;
 }
 * { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--page);
-  color: var(--ink);
-  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
-}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-underline-offset: 2px; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 24px 20px 64px; }
-header.top { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
-h1 { font-size: 26px; line-height: 1.25; margin: 0 0 6px; font-weight: 650; }
-h2 { font-size: 19px; margin: 40px 0 4px; font-weight: 650; }
-h3 { font-size: 15px; margin: 0; font-weight: 600; }
-.lede { color: var(--ink-2); margin: 0; max-width: 760px; }
-.section-note { color: var(--ink-2); margin: 0 0 14px; max-width: 760px; }
-.links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; font-size: 14px; color: var(--ink-2); }
-button, select, textarea { font: inherit; color: inherit; }
-.ghost-btn {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-  padding: 6px 12px; cursor: pointer;
-}
-.ghost-btn:hover { background: var(--hover); }
+button, input, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.num, .tnum { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Stat tiles */
-.tiles { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 12px; margin-top: 24px; }
-.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-.tile .label { color: var(--ink-2); font-size: 13px; }
-.tile .value { font-size: 28px; font-weight: 600; margin-top: 4px; }
-.tile.hero .value { font-size: 52px; line-height: 1.1; }
-.tile .detail { color: var(--ink-2); font-size: 13px; margin-top: 4px; }
-
-/* Filter row */
-.filters {
-  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
-  position: sticky; top: 0; z-index: 5; padding: 10px 0; background: var(--page);
+/* App shell: left navigation + main column */
+.app { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--surface); border-right: 1px solid var(--border);
+  padding: 20px 14px; display: flex; flex-direction: column; gap: 20px;
 }
-.filters .flabel { color: var(--ink-2); font-size: 13px; margin-right: 4px; }
+.brand { display: flex; gap: 10px; align-items: center; padding: 0 6px; }
+.brand-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--ink); display: grid; place-items: center; flex: none; }
+.brand-mark svg rect { fill: var(--surface); }
+.brand-title { font-weight: 650; font-size: 14px; line-height: 1.2; }
+.brand-sub { color: var(--ink-2); font-size: 12px; }
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav-label { color: var(--ink-2); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 10px 10px 4px; }
+.nav a { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 8px; text-decoration: none; color: var(--ink-2); font-size: 14px; }
+.nav a:hover { background: var(--hover); color: var(--ink); }
+.nav a[aria-current="true"] { background: var(--active); color: var(--ink); font-weight: 600; }
+.nav .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.5; flex: none; }
+.side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+.side-foot a { color: var(--ink-2); text-decoration: none; padding: 2px 6px; }
+.side-foot a:hover { color: var(--ink); text-decoration: underline; }
+.btn { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 13px; }
+.btn:hover { background: var(--hover); }
+.btn.primary { background: var(--ink); color: var(--surface); border-color: transparent; font-weight: 600; }
+.btn.primary:hover { opacity: 0.9; }
+.btn.primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.main { min-width: 0; }
+.controlbar {
+  position: sticky; top: 0; z-index: 10; display: flex; gap: 10px 22px; align-items: center; flex-wrap: wrap;
+  padding: 10px 32px; border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--page) 90%, transparent); backdrop-filter: blur(8px);
+}
+.ctl { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ctl-label { color: var(--ink-2); font-size: 12px; font-weight: 600; }
 .chip {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
-  padding: 5px 12px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 7px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; cursor: pointer; font-size: 13px;
 }
+.chip:hover { background: var(--hover); }
 .chip[aria-pressed="false"] { color: var(--ink-2); }
 .chip[aria-pressed="false"] .swatch { background: transparent !important; outline: 1.5px solid var(--axis); outline-offset: -1.5px; }
-.chip .check { width: 14px; font-weight: 700; }
+.chip .check { width: 12px; font-weight: 700; font-size: 12px; }
+.chip small { color: var(--ink-2); font-size: 11px; }
 .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 2px; }
+.seg button { border: 0; background: transparent; border-radius: 7px; padding: 4px 12px; cursor: pointer; font-size: 13px; color: var(--ink-2); }
+.seg button[aria-checked="true"] { background: var(--ink); color: var(--surface); font-weight: 600; }
+.banner { margin: 0; padding: 10px 32px; background: var(--banner); border-bottom: 1px solid var(--border); font-size: 13px; }
+
+.content { max-width: 1120px; margin: 0 auto; padding: 8px 32px 72px; }
+.block { scroll-margin-top: 64px; padding-top: 40px; }
+.eyebrow { color: var(--ink-2); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 10px; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 21px; line-height: 1.3; margin: 4px 0 6px; font-weight: 650; letter-spacing: -0.005em; }
+h3 { font-size: 15px; margin: 0; font-weight: 650; }
+.lede { color: var(--ink-2); margin: 0; max-width: 720px; font-size: 16px; }
+.section-note { color: var(--ink-2); margin: 0 0 16px; max-width: 760px; }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.pill { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px 11px; font-size: 12px; color: var(--ink-2); }
+
+/* KPI tiles */
+.kpis { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 12px; margin-top: 22px; }
+.kpi { display: block; text-decoration: none; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+.kpi:hover { border-color: var(--axis); }
+.kpi .label { color: var(--ink-2); font-size: 13px; }
+.kpi .value { font-size: 30px; font-weight: 650; margin-top: 4px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.kpi.hero .value { font-size: 46px; line-height: 1.1; }
+.kpi .detail { color: var(--ink-2); font-size: 12px; margin-top: 4px; }
+.kpi .more { color: var(--ink-2); font-size: 12px; margin-top: 8px; }
+.findings { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; }
+.findings li { display: grid; grid-template-columns: 26px 1fr; gap: 6px; font-size: 14px; }
+.findings .n { width: 22px; height: 22px; border-radius: 50%; background: var(--active); display: grid; place-items: center; font-size: 12px; font-weight: 650; }
+.findings a { color: var(--ink-2); font-size: 13px; white-space: nowrap; }
 
 /* Cards */
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 16px 12px; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 18px 14px; min-width: 0; box-shadow: var(--shadow); position: relative; }
 .card.wide { grid-column: 1 / -1; }
-.card .sub { color: var(--ink-2); font-size: 13px; margin: 2px 0 10px; }
-.card .takeaway { font-size: 14px; margin: 8px 0 0; }
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.card-head .tools { display: flex; gap: 6px; align-items: center; flex: none; }
+.card .sub { color: var(--ink-2); font-size: 13px; margin: 2px 0 12px; }
+.card .takeaway { font-size: 14px; margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--grid); }
+.badge { font-size: 11px; color: var(--ink-2); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+.info { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--border); background: transparent; cursor: pointer; font-size: 12px; font-weight: 700; color: var(--ink-2); padding: 0; line-height: 1; }
+.info:hover, .info[aria-expanded="true"] { background: var(--active); color: var(--ink); }
+.help { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 13px; color: var(--ink-2); margin: 4px 0 10px; }
+.help[hidden] { display: none; }
 .chart { width: 100%; position: relative; }
 .chart svg { display: block; width: 100%; overflow: visible; }
-.chart .row-hit { fill: transparent; cursor: default; }
+.fade-in { animation: fadein 0.25s ease; }
+@keyframes fadein { from { opacity: 0.35; } to { opacity: 1; } }
+.chart .row-hit { fill: transparent; }
 .chart g.row:hover .row-hit, .chart g.row:focus .row-hit { fill: var(--hover); }
 .chart g.row:focus { outline: none; }
 .chart g.row:focus-visible .row-hit { stroke: var(--focus); stroke-width: 2; }
-.chart text { fill: var(--ink); font-size: 13px; }
-.chart text.secondary, .chart text.tick { fill: var(--ink-2); font-size: 12px; }
-.chart text.tick { font-variant-numeric: tabular-nums; }
-.chart .gridline { stroke: var(--grid); stroke-width: 1; }
-.chart .refline { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 6 4; }
-.chart .ring { stroke: var(--surface); stroke-width: 2; }
+svg text { fill: var(--ink); font-size: 13px; }
+svg text.secondary, svg text.tick { fill: var(--ink-2); font-size: 12px; }
+svg text.tick { font-variant-numeric: tabular-nums; }
+svg .gridline { stroke: var(--grid); stroke-width: 1; }
+svg .axisline { stroke: var(--axis); stroke-width: 1; }
+svg .refline { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+svg .ring { stroke: var(--surface); stroke-width: 2; }
 .meta-line { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; font-size: 12px; color: var(--ink-2); }
-details.tableview > summary { cursor: pointer; color: var(--ink-2); font-size: 13px; margin-top: 6px; }
-.empty { color: var(--ink-2); font-size: 14px; padding: 12px 0; }
+details.tableview > summary { cursor: pointer; color: var(--ink-2); font-size: 13px; margin-top: 8px; }
+.empty { color: var(--ink-2); font-size: 14px; padding: 18px 14px; background: var(--surface-2); border-radius: 8px; border: 1px dashed var(--border); }
+
+/* Interactive tools */
+.tool { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 22px; align-items: start; }
+.readout { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.readout .big { font-size: 40px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.readout .big small { font-size: 15px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
+.readout p { margin: 8px 0 0; font-size: 14px; }
+.readout .muted { color: var(--ink-2); font-size: 13px; }
+.quick { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.quick button { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 3px 10px; font-size: 12px; cursor: pointer; }
+.quick button:hover { background: var(--hover); }
+.drag-hint { color: var(--ink-2); font-size: 12px; margin-top: 6px; }
+svg .handle { cursor: grab; }
+svg .handle:focus { outline: none; }
+svg .handle:focus-visible circle.knob { stroke: var(--focus); stroke-width: 3; }
+svg .overlay { fill: transparent; cursor: crosshair; touch-action: none; }
+.inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; margin-bottom: 14px; }
+.field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.field .row { display: flex; gap: 10px; align-items: center; }
+.field input[type="number"] { width: 130px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-variant-numeric: tabular-nums; }
+.field input[type="range"] { flex: 1; accent-color: var(--ink); min-width: 0; }
+.field .hint { color: var(--ink-2); font-size: 12px; margin-top: 2px; }
+.loo-ctl { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+.loo-ctl input[type="range"] { width: 240px; accent-color: var(--ink); }
+.loo-stops { display: flex; justify-content: space-between; width: 240px; font-size: 12px; color: var(--ink-2); }
+.loo-list { display: grid; grid-template-columns: minmax(150px, 1.1fr) minmax(120px, 1.4fr) 80px 90px; align-items: center; gap: 0 14px; }
+.loo-list .h { color: var(--ink-2); font-size: 12px; font-weight: 600; padding-bottom: 6px; border-bottom: 1px solid var(--grid); }
+.loo-list .c { padding: 7px 0; border-bottom: 1px solid var(--grid); font-size: 13px; min-width: 0; }
+.loo-list .c.r { text-align: right; font-variant-numeric: tabular-nums; }
+.loo-list svg { display: block; width: 100%; height: 22px; overflow: visible; }
+.loo-dot { transition: transform 0.35s ease; }
 
 /* Tables */
 .tscroll { overflow-x: auto; margin-top: 8px; }
 table { border-collapse: collapse; font-size: 13px; width: 100%; }
 caption { text-align: left; color: var(--ink-2); padding-bottom: 6px; }
-th, td { padding: 5px 10px; border-bottom: 1px solid var(--grid); text-align: left; white-space: nowrap; }
-th { color: var(--ink-2); font-weight: 600; }
-td.num { text-align: right; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: left; white-space: nowrap; }
+th { color: var(--ink-2); font-weight: 600; font-size: 12px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.yes { font-weight: 600; }
 .tablelist details { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; }
 .tablelist summary { cursor: pointer; }
 .tablelist summary code { font-weight: 600; }
 .tablelist .note { color: var(--ink-2); font-size: 13px; margin: 6px 0 0; }
 .tablelist details.flash { outline: 2px solid var(--focus); }
+.method { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; font-size: 14px; margin-bottom: 18px; }
+.method dt { font-weight: 650; }
+.method dd { margin: 2px 0 0; color: var(--ink-2); }
 
 /* Tooltip */
 .tooltip {
-  position: fixed; z-index: 20; pointer-events: none; display: none;
+  position: fixed; z-index: 30; pointer-events: none; display: none;
   background: var(--surface); color: var(--ink); border: 1px solid var(--border);
-  border-radius: 8px; padding: 8px 10px; font-size: 13px; min-width: 160px;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  border-radius: 8px; padding: 8px 10px; font-size: 13px; min-width: 170px; box-shadow: 0 6px 20px rgba(0,0,0,0.14);
 }
 .tooltip .tt-title { color: var(--ink-2); font-size: 12px; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
-.tooltip .tt-key { width: 12px; height: 2px; display: inline-block; }
+.tooltip .tt-key { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
 .tooltip .tt-row { display: flex; justify-content: space-between; gap: 14px; }
 .tooltip .tt-row strong { font-variant-numeric: tabular-nums; }
 .tooltip .tt-row span { color: var(--ink-2); }
 
 /* Ask the data */
-.ask { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-.ask textarea { width: 100%; min-height: 72px; resize: vertical; background: var(--page); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+.ask textarea { width: 100%; min-height: 76px; resize: vertical; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
 .ask .row { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-top: 8px; flex-wrap: wrap; }
 .ask .count { color: var(--ink-2); font-size: 12px; }
-.ask .primary { background: var(--ink); color: var(--surface); border: none; border-radius: 8px; padding: 8px 16px; cursor: pointer; font-weight: 600; }
-.ask .primary:disabled { opacity: 0.5; cursor: not-allowed; }
-.suggest { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-.suggest button { background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; font-size: 13px; cursor: pointer; color: var(--ink-2); }
+.suggest { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.suggest button { background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; font-size: 13px; cursor: pointer; color: var(--ink-2); text-align: left; }
 .suggest button:hover { background: var(--hover); color: var(--ink); }
 .answer { margin-top: 14px; border-top: 1px solid var(--grid); padding-top: 12px; white-space: pre-wrap; }
-.answer .cites { color: var(--ink-2); font-size: 13px; margin-top: 8px; white-space: normal; }
-.answer .cites a { margin-right: 8px; }
+.answer .cites { color: var(--ink-2); font-size: 13px; margin-top: 8px; white-space: normal; display: flex; gap: 8px; flex-wrap: wrap; }
 .answer.dim { opacity: 0.5; }
-.fineprint { color: var(--ink-2); font-size: 12px; margin-top: 10px; }
-
+.fineprint { color: var(--ink-2); font-size: 12px; margin: 10px 0 0; }
 footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px solid var(--grid); padding-top: 16px; }
-@media (max-width: 760px) {
-  .grid { grid-template-columns: 1fr; }
-  .tiles { grid-template-columns: repeat(3, 1fr); }
-  .tile.hero { grid-column: 1 / -1; }
+
+@media (max-width: 1100px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .tool { grid-template-columns: 1fr; }
 }
-@media (max-width: 520px) {
-  .tiles { grid-template-columns: 1fr; }
+@media (max-width: 960px) {
+  .app { display: block; }
+  .sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 12px 16px; gap: 10px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .nav { flex-direction: row; overflow-x: auto; width: 100%; order: 3; }
+  .nav-label { display: none; }
+  .nav a { white-space: nowrap; }
+  .side-foot { margin: 0 0 0 auto; flex-direction: row; align-items: center; }
+  .side-foot .links { display: none; }
+  .controlbar, .banner { padding-left: 16px; padding-right: 16px; }
+  .content { padding: 8px 16px 64px; }
+  .grid, .findings, .inputs, .method { grid-template-columns: 1fr; }
 }
-@media print { .filters { position: static; } }
+@media (max-width: 560px) {
+  .controlbar { position: static; }
+  .kpis { grid-template-columns: 1fr; }
+  .loo-list { grid-template-columns: minmax(110px, 1fr) minmax(80px, 1fr) 64px; }
+  .loo-list .chg { display: none; }
+  h1 { font-size: 25px; }
+}
+@media print { .sidebar, .controlbar { display: none; } .app { display: block; } }
 </style>
 </head>
 <body>
 <div class="tooltip" id="tooltip" role="presentation"></div>
-<div class="wrap">
+<div class="app">
 
-<header class="top">
-  <div>
-    <h1>TikTok Shop Creator Growth: US Audio Electronics</h1>
-    <p class="lede">What separates high-GMV creators from the rest? 70 US TikTok Shop creators who mainly sell audio electronics, compared by follower tier. Every number here is an aggregate from the project's summary tables; no creator-level data is shown.</p>
-    <div class="links">
-      <a href="https://github.com/trippleway/tiktok-shop-creator-analysis/blob/main/reports/creator_growth_playbook.md">Full report</a>
-      <a href="https://github.com/trippleway/tiktok-shop-creator-analysis">Code and method</a>
-      <a href="#ask">Ask the data</a>
-      <a href="#tables">All tables</a>
+<aside class="sidebar" aria-label="Sections">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 18 18"><rect x="1" y="9" width="4" height="8" rx="1"/><rect x="7" y="5" width="4" height="12" rx="1"/><rect x="13" y="1" width="4" height="16" rx="1"/></svg>
+    </div>
+    <div>
+      <div class="brand-title">Creator Growth</div>
+      <div class="brand-sub">US TikTok Shop · Audio</div>
     </div>
   </div>
-  <button class="ghost-btn" id="theme-btn" type="button" aria-label="Switch light or dark theme">Dark theme</button>
-</header>
+  <nav class="nav" id="nav">
+    <div class="nav-label">Summary</div>
+    <a href="#overview"><span class="dot"></span>Overview</a>
+    <div class="nav-label">Explore</div>
+    <a href="#concentration"><span class="dot"></span>Who earns the GMV</a>
+    <a href="#tiers"><span class="dot"></span>Compare tiers</a>
+    <a href="#drivers"><span class="dot"></span>What goes with GMV</a>
+    <div class="nav-label">Tools</div>
+    <a href="#benchmark"><span class="dot"></span>Benchmark a creator</a>
+    <a href="#ask"><span class="dot"></span>Ask the data</a>
+    <div class="nav-label">Trust</div>
+    <a href="#robustness"><span class="dot"></span>Robustness</a>
+    <a href="#data"><span class="dot"></span>Data and method</a>
+  </nav>
+  <div class="side-foot">
+    <div class="links">
+      <a href="https://github.com/trippleway/tiktok-shop-creator-analysis/blob/main/reports/creator_growth_playbook.md">Full report</a><br>
+      <a href="https://github.com/trippleway/tiktok-shop-creator-analysis">Code on GitHub</a>
+    </div>
+    <button class="btn" id="theme-btn" type="button">Dark theme</button>
+  </div>
+</aside>
 
-<section class="tiles" aria-label="Headline numbers">
-  <div class="tile hero">
-    <div class="label">Share of GMV earned by the top 20% of creators</div>
-    <div class="value" id="hero-value"></div>
-    <div class="detail" id="hero-detail"></div>
+<main class="main">
+<div class="controlbar" role="region" aria-label="Filters">
+  <div class="ctl" role="group" aria-label="Tier filter">
+    <span class="ctl-label">Tiers</span>
+    <span id="tier-chips" class="ctl"></span>
   </div>
-  <div class="tile">
-    <div class="label">Creators compared</div>
-    <div class="value" id="tile-n"></div>
-    <div class="detail" id="tile-n-detail"></div>
+  <div class="ctl">
+    <span class="ctl-label" id="win-label">Data window</span>
+    <div class="seg" role="radiogroup" aria-labelledby="win-label" id="win-seg">
+      <button type="button" role="radio" aria-checked="true" data-win="dec">December</button>
+      <button type="button" role="radio" aria-checked="false" data-win="oct">October re-read</button>
+    </div>
   </div>
-  <div class="tile">
-    <div class="label">Posting volume vs GMV</div>
-    <div class="value" id="tile-post"></div>
-    <div class="detail">Spearman ρ, all tiers</div>
+</div>
+<p class="banner" id="oct-banner" hidden></p>
+
+<div class="content">
+
+<section id="overview" class="block">
+  <div class="eyebrow">Portfolio project · TikTok Shop US · Audio electronics</div>
+  <h1>What separates high-GMV creators from the rest?</h1>
+  <p class="lede">US TikTok Shop creators who mainly sell audio electronics, compared by follower tier. Every number is an aggregate from the project's summary tables; no creator-level data is shown.</p>
+  <div class="pills">
+    <span class="pill" id="pill-n"></span>
+    <span class="pill" id="pill-window"></span>
+    <span class="pill">Source: FastMoss estimates, not official TikTok data</span>
   </div>
-  <div class="tile">
-    <div class="label">Commission rate vs GMV</div>
-    <div class="value" id="tile-comm"></div>
-    <div class="detail">Spearman ρ, all tiers</div>
+  <div class="kpis">
+    <a class="kpi hero" href="#concentration">
+      <div class="label">Share of GMV earned by the top 20% of creators</div>
+      <div class="value" id="kpi-hero"></div>
+      <div class="detail" id="kpi-hero-detail"></div>
+    </a>
+    <a class="kpi" href="#tiers">
+      <div class="label">GMV per follower, Nano vs Mid</div>
+      <div class="value" id="kpi-ratio"></div>
+      <div class="detail" id="kpi-ratio-detail"></div>
+    </a>
+    <a class="kpi" href="#drivers">
+      <div class="label">Videos posted vs GMV</div>
+      <div class="value" id="kpi-post"></div>
+      <div class="detail" id="kpi-post-detail"></div>
+    </a>
+    <a class="kpi" href="#drivers">
+      <div class="label">Commission rate vs GMV</div>
+      <div class="value" id="kpi-comm"></div>
+      <div class="detail" id="kpi-comm-detail"></div>
+    </a>
+  </div>
+  <div class="card wide" style="margin-top:16px">
+    <div class="card-head"><h3>Main findings</h3><span class="badge">December sample</span></div>
+    <p class="sub">Each finding links to the chart behind it.</p>
+    <ol class="findings" id="findings"></ol>
   </div>
 </section>
 
-<h2>Compare tiers</h2>
-<p class="section-note">Dots are medians (or correlations); lines are 90% bootstrap intervals. The tier buttons below change every chart and table in this section.</p>
-<div class="filters" role="group" aria-label="Tier filter">
-  <span class="flabel">Tiers</span>
-  <span id="tier-chips"></span>
-</div>
-<div class="grid">
-  <div class="card">
-    <h3>28-day GMV per follower</h3>
-    <p class="sub">Median by tier, USD per follower. Log scale.</p>
-    <div class="chart" id="chart-gpf"></div>
-    <p class="takeaway">Smaller creators earn far more per follower.</p>
-    <div class="slot" data-table="q2_efficiency_by_tier" data-filter="gmv_per_follower"></div>
-  </div>
-  <div class="card">
-    <h3>GMV per 1,000 video views (GPM)</h3>
-    <p class="sub">Median by tier, USD.</p>
-    <div class="chart" id="chart-gpm"></div>
-    <p class="takeaway">Per view, Mid creators convert at least as well as smaller ones.</p>
-    <div class="slot" data-table="q2_efficiency_by_tier" data-filter="gpm"></div>
-  </div>
+<section id="concentration" class="block">
+  <div class="eyebrow">Explore</div>
+  <h2>Who earns the GMV?</h2>
+  <p class="section-note">Creators are ranked by GMV, largest first. Drag along the curve, or use the arrow keys, to see how much of the total the top creators earned.</p>
   <div class="card wide">
-    <h3>How far apart are the tiers?</h3>
-    <p class="sub">Ratio of tier medians with 90% intervals. An interval that excludes 1 means the two tiers can be told apart in this sample.</p>
-    <div class="tscroll" id="ratio-table"></div>
-    <div class="meta-line"><span>Table: <a href="#table-q2_tier_ratios">q2_tier_ratios</a></span></div>
-  </div>
-  <div class="card">
-    <h3>LIVE share of GMV</h3>
-    <p class="sub">Pooled share of each tier's GMV that came from LIVE.</p>
-    <div class="chart" id="chart-live"></div>
-    <p class="takeaway">Most creators sell only through video; LIVE GMV comes from a few creators.</p>
-    <div class="slot" data-table="q3_live_share_by_tier"></div>
-  </div>
-  <div class="card">
-    <h3>Videos posted vs GMV</h3>
-    <p class="sub">Spearman ρ between videos posted in the window and total GMV. Gray is all tiers together.</p>
-    <div class="chart" id="chart-post-gmv"></div>
-    <p class="takeaway">More posts go with more GMV in Nano and Micro; Mid's interval includes zero.</p>
-    <div class="slot" data-table="q4_posting_spearman" data-filter="gmv_30d_usd"></div>
-  </div>
-  <div class="card">
-    <h3>Videos posted vs GMV per video</h3>
-    <p class="sub">Spearman ρ between videos posted and GMV per posted video.</p>
-    <div class="chart" id="chart-post-pv"></div>
-    <p class="takeaway">Across all creators, more posts go with less GMV per post.</p>
-    <div class="slot" data-table="q4_posting_spearman" data-filter="gmv_per_video"></div>
-  </div>
-  <div class="card">
-    <h3>Labeled videos by content type</h3>
-    <p class="sub">Number of hand-labeled top-selling videos per tier.</p>
-    <div class="tscroll" id="type-tier-table"></div>
-    <div class="meta-line"><span>Table: <a href="#table-q7_type_by_tier">q7_type_by_tier</a></span></div>
-  </div>
-</div>
-
-<h2>All creators</h2>
-<p class="section-note">These results pool all 70 creators and are not split by tier, so the tier buttons do not change them.</p>
-<div class="grid">
-  <div class="card">
-    <h3>GMV concentration</h3>
-    <p class="sub">Share of total GMV earned by the top creators ranked by GMV. If GMV were spread evenly, the top 20% would earn 20%.</p>
-    <div class="chart" id="chart-conc"></div>
-    <p class="takeaway">A few creators earn most of the GMV, and most of them are not the creators with the most followers.</p>
+    <div class="card-head">
+      <div><h3>Cumulative share of GMV</h3><p class="sub">All 70 creators, pooled across tiers.</p></div>
+      <div class="tools"><span class="badge" data-win-badge></span><button class="info" type="button" aria-expanded="false" data-help="help-conc" aria-label="About this chart">i</button></div>
+    </div>
+    <div class="help" id="help-conc" hidden>The curve adds up GMV creator by creator, from the largest seller down. The dashed line is what an even split would look like: every creator earning the same. The short vertical lines are 90% bootstrap intervals, computed only at the top 10%, 20% and 50%.</div>
+    <div class="tool">
+      <div>
+        <div class="chart" id="conc-chart"></div>
+        <div class="drag-hint">Drag on the chart or focus the point and use ← →.</div>
+      </div>
+      <div class="readout" aria-live="polite">
+        <div class="big"><span id="conc-share"></span> <small>of GMV</small></div>
+        <p id="conc-who"></p>
+        <p class="muted" id="conc-ci"></p>
+        <p class="muted" id="conc-rest"></p>
+        <div class="quick" id="conc-quick"></div>
+      </div>
+    </div>
+    <p class="takeaway" id="conc-takeaway"></p>
     <div class="slot" data-table="q1_concentration"></div>
   </div>
-  <div class="card">
-    <h3>GMV by average product price</h3>
-    <p class="sub">Median 28-day GMV by the creator's average product price band, USD.</p>
-    <div class="chart" id="chart-price"></div>
-    <p class="takeaway">Creators whose products average $100 or more have the highest median GMV.</p>
-    <div class="slot" data-table="q5_gmv_by_price_band"></div>
-  </div>
-  <div class="card">
-    <h3>Price and commission vs GMV</h3>
-    <p class="sub">Spearman ρ with 90% intervals.</p>
-    <div class="chart" id="chart-q5rho"></div>
-    <p class="takeaway">Higher-priced products go with higher GMV; commission rate shows no link.</p>
-    <div class="slot" data-table="q5_spearman"></div>
-  </div>
-  <div class="card">
-    <h3>GMV per 1,000 views by content type</h3>
-    <p class="sub">Median across hand-labeled top-selling videos, USD. Log scale.</p>
-    <div class="chart" id="chart-type"></div>
-    <p class="takeaway">No content type can be told apart from unboxing/review in this sample.</p>
-    <div class="slot" data-table="q7_content_type"></div>
-  </div>
-</div>
+</section>
 
-<h2>Robustness</h2>
-<p class="section-note">The main windows include Black Friday. These checks re-read the same creators for 1-28 October 2026, and drew a second, smaller sample from October lists.</p>
-<div class="grid">
-  <div class="card wide">
-    <h3>Main sample vs October</h3>
-    <p class="sub">Top-20% GMV share and median GMV per follower by tier. Tiers with fewer than 2 creators are left blank.</p>
-    <div class="tscroll" id="oct-table"></div>
-    <div class="meta-line"><span>Table: <a href="#table-oct_pool_comparison">oct_pool_comparison</a></span></div>
-  </div>
-  <div class="card wide">
-    <h3>Dropping any one creator</h3>
-    <p class="sub">Each headline result on the full sample, and its smallest and largest value when any single creator is left out.</p>
-    <div class="tscroll" id="loo-table"></div>
-    <div class="meta-line"><span>Table: <a href="#table-robustness_leave_one_out">robustness_leave_one_out</a></span></div>
-  </div>
-</div>
-
-<h2 id="ask">Ask the data</h2>
-<p class="section-note">Ask a question in plain English. Claude answers only from the summary tables on this page and names the tables it used. It will not claim causes, and it says so when a question is outside what was collected.</p>
-<div class="ask">
-  <form id="ask-form">
-    <label for="ask-input" class="sr-only" style="position:absolute;left:-9999px">Your question</label>
-    <textarea id="ask-input" maxlength="300" placeholder="e.g. How much more GMV per follower do Nano creators earn than Mid creators?"></textarea>
-    <div class="row">
-      <span class="count" id="ask-count">0 / 300</span>
-      <button class="primary" id="ask-btn" type="submit">Ask</button>
+<section id="tiers" class="block">
+  <div class="eyebrow">Explore</div>
+  <h2>Compare tiers</h2>
+  <p class="section-note">Dots are medians; lines are 90% bootstrap intervals. The tier buttons at the top change every chart and table on the page that is split by tier.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="card-head">
+        <div><h3>GMV per follower</h3><p class="sub">Median by tier, USD per follower. Log scale.</p></div>
+        <div class="tools"><span class="badge" data-win-badge></span><button class="info" type="button" aria-expanded="false" data-help="help-gpf" aria-label="About this chart">i</button></div>
+      </div>
+      <div class="help" id="help-gpf" hidden>GMV per follower = GMV in the window ÷ followers. On a log scale each gridline is ten times the one before, so equal gaps mean equal ratios.</div>
+      <div class="chart" id="chart-gpf"></div>
+      <p class="takeaway" data-takeaway="gpf"></p>
+      <div class="slot" data-table="q2_efficiency_by_tier" data-filter="gmv_per_follower"></div>
     </div>
-  </form>
-  <div class="suggest" id="ask-suggest" aria-label="Example questions"></div>
-  <div class="answer" id="ask-answer" aria-live="polite" hidden></div>
-  <p class="fineprint" id="ask-fineprint">Answers are written by Claude Haiku and can contain mistakes: check the cited table. Questions are sent to a relay that calls the Claude API; they are not stored by this page. There is a daily limit on questions.</p>
+    <div class="card">
+      <div class="card-head">
+        <div><h3>GMV per 1,000 video views (GPM)</h3><p class="sub">Median by tier, USD.</p></div>
+        <div class="tools"><span class="badge" data-win-badge></span><button class="info" type="button" aria-expanded="false" data-help="help-gpm" aria-label="About this chart">i</button></div>
+      </div>
+      <div class="help" id="help-gpm" hidden>GPM is the midpoint of the range FastMoss shows for a creator's shoppable videos. It was not collected for October: the October view counts cover all of a creator's videos, so they are not comparable.</div>
+      <div class="chart" id="chart-gpm"></div>
+      <p class="takeaway" data-takeaway="gpm"></p>
+      <div class="slot" data-table="q2_efficiency_by_tier" data-filter="gpm"></div>
+    </div>
+    <div class="card wide">
+      <div class="card-head">
+        <div><h3>How far apart are the tiers?</h3><p class="sub">Ratio of tier medians with 90% intervals.</p></div>
+        <div class="tools"><span class="badge" data-win-badge></span><button class="info" type="button" aria-expanded="false" data-help="help-ratio" aria-label="About this table">i</button></div>
+      </div>
+      <div class="help" id="help-ratio" hidden>If the interval for a ratio does not include 1, the two tiers can be told apart in this sample. This shows precision; it is not a significance test.</div>
+      <div class="tscroll" id="ratio-table"></div>
+      <div class="meta-line"><span id="ratio-source"></span></div>
+    </div>
+    <div class="card wide">
+      <div class="card-head">
+        <div><h3>LIVE share of GMV</h3><p class="sub">Share of each tier's total GMV that came from LIVE.</p></div>
+        <div class="tools"><span class="badge" data-win-badge></span><button class="info" type="button" aria-expanded="false" data-help="help-live" aria-label="About this chart">i</button></div>
+      </div>
+      <div class="help" id="help-live" hidden>This is a pooled share: a tier's LIVE GMV ÷ its total GMV, so one large LIVE seller can move it a lot. Hover a tier to see how many creators sold on LIVE.</div>
+      <div class="chart" id="chart-live"></div>
+      <p class="takeaway" data-takeaway="live"></p>
+      <div class="slot" data-table="q3_live_share_by_tier"></div>
+    </div>
+  </div>
+</section>
+
+<section id="drivers" class="block">
+  <div class="eyebrow">Explore</div>
+  <h2>What goes with GMV?</h2>
+  <p class="section-note">Spearman correlations (ρ) compare ranks: +1 means one always rises with the other, 0 means no link. These are associations in a small sample, not causes.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="card-head">
+        <div><h3>Videos posted vs GMV</h3><p class="sub">Spearman ρ. Gray is all tiers together.</p></div>
+        <div class="tools"><span class="badge" data-win-badge></span><button class="info" type="button" aria-expanded="false" data-help="help-post" aria-label="About this chart">i</button></div>
+      </div>
+      <div class="help" id="help-post" hidden>Videos posted counts every video in the window, including ones without a product link.</div>
+      <div class="chart" id="chart-post-gmv"></div>
+      <p class="takeaway" data-takeaway="post"></p>
+      <div class="slot" data-table="q4_posting_spearman" data-filter="gmv_30d_usd"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div><h3>Videos posted vs GMV per video</h3><p class="sub">Spearman ρ.</p></div>
+        <div class="tools"><span class="badge" data-win-badge></span><button class="info" type="button" aria-expanded="false" data-help="help-postpv" aria-label="About this chart">i</button></div>
+      </div>
+      <div class="help" id="help-postpv" hidden>GMV per video = GMV ÷ videos posted. A negative ρ means creators who post more earn less per post, even if they earn more in total.</div>
+      <div class="chart" id="chart-post-pv"></div>
+      <p class="takeaway" data-takeaway="postpv"></p>
+      <div class="slot" data-table="q4_posting_spearman" data-filter="gmv_per_video"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div><h3>GMV by average product price</h3><p class="sub">Median GMV by price band, USD. Log scale.</p></div>
+        <div class="tools"><span class="badge" data-win-badge></span><button class="info" type="button" aria-expanded="false" data-help="help-price" aria-label="About this chart">i</button></div>
+      </div>
+      <div class="help" id="help-price" hidden>Creators are grouped by the average price of their top five products by GMV. All tiers are pooled, so the tier buttons do not change this chart.</div>
+      <div class="chart" id="chart-price"></div>
+      <p class="takeaway" data-takeaway="price"></p>
+      <div class="slot" data-table="q5_gmv_by_price_band"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div><h3>Price and commission vs GMV</h3><p class="sub">Spearman ρ, all tiers pooled.</p></div>
+        <div class="tools"><span class="badge" data-win-badge></span><button class="info" type="button" aria-expanded="false" data-help="help-q5" aria-label="About this chart">i</button></div>
+      </div>
+      <div class="help" id="help-q5" hidden>Commission rate is the average across the creator's top five products. All tiers are pooled.</div>
+      <div class="chart" id="chart-q5rho"></div>
+      <p class="takeaway" data-takeaway="q5"></p>
+      <div class="slot" data-table="q5_spearman"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div><h3>GMV per 1,000 views by content type</h3><p class="sub">Median across hand-labeled top-selling videos, USD. Log scale.</p></div>
+        <div class="tools"><span class="badge">Dec 2026</span><button class="info" type="button" aria-expanded="false" data-help="help-type" aria-label="About this chart">i</button></div>
+      </div>
+      <div class="help" id="help-type" hidden>Top-selling December videos were watched and labeled by hand. Types with too few videos are listed under the chart instead of plotted. Videos were not labeled for October.</div>
+      <div class="chart" id="chart-type"></div>
+      <p class="takeaway">No content type can be told apart from unboxing/review in this sample.</p>
+      <div class="slot" data-table="q7_content_type"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div><h3>Labeled videos by content type</h3><p class="sub">Number of hand-labeled top-selling videos per tier.</p></div>
+        <div class="tools"><span class="badge">Dec 2026</span></div>
+      </div>
+      <div class="tscroll" id="type-tier-table"></div>
+      <div class="meta-line"><span>Table: <a href="#table-q7_type_by_tier">q7_type_by_tier</a></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="benchmark" class="block">
+  <div class="eyebrow">Tool</div>
+  <h2>Benchmark a creator</h2>
+  <p class="section-note">Enter a creator's followers and 28-day GMV, or drag the round marker on the chart, to see where their GMV per follower sits among creators of the same tier in this sample.</p>
+  <div class="card wide">
+    <div class="card-head">
+      <div><h3>Where does this creator sit?</h3><p class="sub">Shaded bars are the middle half of each tier (25th to 75th percentile); the tick is the median.</p></div>
+      <div class="tools"><span class="badge">Dec 2026</span><button class="info" type="button" aria-expanded="false" data-help="help-bench" aria-label="About this tool">i</button></div>
+    </div>
+    <div class="help" id="help-bench" hidden>This compares one number with the December sample: 70 top-selling audio creators in a window that includes Black Friday. It places a creator; it does not forecast what they will earn, and moving the point does not mean a creator can reach that value.</div>
+    <div class="inputs">
+      <div class="field">
+        <label for="bench-f">Followers</label>
+        <div class="row">
+          <input type="number" id="bench-f" min="100" max="10000000" step="1" inputmode="numeric">
+          <input type="range" id="bench-f-range" min="0" max="1000" step="1" aria-label="Followers slider">
+        </div>
+        <div class="hint">Tiers: Nano 1K-10K, Micro 10K-100K, Mid 100K-1M.</div>
+      </div>
+      <div class="field">
+        <label for="bench-g">28-day GMV (USD)</label>
+        <div class="row">
+          <input type="number" id="bench-g" min="0" max="100000000" step="1" inputmode="numeric">
+          <input type="range" id="bench-g-range" min="0" max="1000" step="1" aria-label="GMV slider">
+        </div>
+        <div class="hint">Or drag the round marker on the chart.</div>
+      </div>
+    </div>
+    <div class="tool">
+      <div class="chart" id="bench-chart"></div>
+      <div class="readout" aria-live="polite">
+        <div class="big"><span id="bench-gpf"></span> <small>per follower</small></div>
+        <p id="bench-tier"></p>
+        <p id="bench-pos"></p>
+        <p class="muted" id="bench-range"></p>
+      </div>
+    </div>
+    <p class="fineprint" id="bench-note"></p>
+  </div>
+</section>
+
+<section id="ask" class="block">
+  <div class="eyebrow">Tool</div>
+  <h2>Ask the data</h2>
+  <p class="section-note">Ask a question in plain English. Claude answers only from the summary tables on this page and names the tables it used. It will not claim causes, and it says so when a question is outside what was collected.</p>
+  <div class="card wide ask">
+    <form id="ask-form">
+      <label for="ask-input" class="sr-only">Your question</label>
+      <textarea id="ask-input" maxlength="300" placeholder="e.g. How much more GMV per follower do Nano creators earn than Mid creators?"></textarea>
+      <div class="row">
+        <span class="count" id="ask-count">0 / 300</span>
+        <button class="btn primary" id="ask-btn" type="submit">Ask</button>
+      </div>
+    </form>
+    <div class="suggest" id="ask-suggest" aria-label="Example questions"></div>
+    <div class="answer" id="ask-answer" aria-live="polite" hidden></div>
+    <p class="fineprint" id="ask-fineprint">Answers are written by Claude Haiku and can contain mistakes: check the cited table. Questions are sent to a relay that calls the Claude API; they are not stored by this page. There is a daily limit on questions.</p>
+  </div>
+</section>
+
+<section id="robustness" class="block">
+  <div class="eyebrow">Trust</div>
+  <h2>Robustness</h2>
+  <p class="section-note">Does one creator drive the results? Does a second sample tell the same story? Switch the data window at the top to re-draw the charts above with October data.</p>
+  <div class="grid">
+    <div class="card wide">
+      <div class="card-head">
+        <div><h3>Drop any one creator</h3><p class="sub">Each result was re-computed 70 times, leaving out one creator each time. Slide to see the lowest and highest result.</p></div>
+        <div class="tools"><span class="badge">Dec 2026</span><button class="info" type="button" aria-expanded="false" data-help="help-loo" aria-label="About this chart">i</button></div>
+      </div>
+      <div class="help" id="help-loo" hidden>The shaded bar spans the lowest to highest result across the 70 runs; the gray tick is the full-sample result. Each row has its own scale, so read the numbers, not the bar lengths, when comparing rows.</div>
+      <div class="loo-ctl">
+        <div>
+          <input type="range" id="loo-range" min="0" max="2" step="1" value="1" aria-label="Show the lowest, full-sample or highest result" aria-valuetext="Full sample">
+          <div class="loo-stops"><span>Lowest</span><span>Full sample</span><span>Highest</span></div>
+        </div>
+        <span class="muted" id="loo-state" style="color:var(--ink-2);font-size:13px"></span>
+      </div>
+      <div class="loo-list" id="loo-list"></div>
+      <div class="meta-line"><span>Table: <a href="#table-robustness_leave_one_out">robustness_leave_one_out</a></span></div>
+    </div>
+    <div class="card wide">
+      <div class="card-head">
+        <div><h3>A second sample from October rank lists</h3><p class="sub">Top-20% GMV share and median GMV per follower by tier. Tiers with fewer than 2 creators are left blank.</p></div>
+        <div class="tools"><span class="badge">Dec + Oct</span></div>
+      </div>
+      <div class="tscroll" id="oct-table"></div>
+      <div class="meta-line"><span>Table: <a href="#table-oct_pool_comparison">oct_pool_comparison</a></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="data" class="block">
+  <div class="eyebrow">Trust</div>
+  <h2>Data and method</h2>
+  <dl class="method" id="method"></dl>
+  <p class="section-note">Every table the dashboard and "Ask the data" use, as published in <code>reports/summary_tables/</code>. Blank cells are missing values, not zeros.</p>
+  <div class="tablelist" id="table-list"></div>
+  <footer>
+    <p>Raw data and creator handles are not published. Code, method and the full report are on <a href="https://github.com/trippleway/tiktok-shop-creator-analysis">GitHub</a>.</p>
+  </footer>
+</section>
+
+</div>
+</main>
 </div>
 
-<h2 id="tables">All tables</h2>
-<p class="section-note">Every table the dashboard and "Ask the data" use, as published in <code>reports/summary_tables/</code>. Blank cells are missing values, not zeros.</p>
-<div class="tablelist" id="table-list"></div>
-
-<footer>
-  <p><strong>Data:</strong> FastMoss estimates (a third-party TikTok Shop analytics tool), read by hand page by page; not official TikTok data. 28-day windows ending 8 or 10 December 2026, US audio electronics only. Raw data and creator handles are not published.</p>
-  <p><strong>Method:</strong> medians, Spearman correlations and 90% bootstrap intervals. Intervals show precision, not significance. All results are associations in a small sample, not causes.</p>
-</footer>
-</div>
-
-<script id="dashboard-data" type="application/json">{"context":"Data: FastMoss estimates (a third-party TikTok Shop analytics tool), not official TikTok data.\nSample: 70 US TikTok Shop creators who mainly sell audio electronics (at least 50% of 28-day GMV from audio): Nano 1K-10K followers (24), Micro 10K-100K (24), Mid 100K-1M (22). Macro (1M+, 2 creators) is excluded from comparisons.\nWindow: 28-day windows ending 8 or 10 December 2026; both include Black Friday. Columns named *_30d hold these 28-day values. A robustness check re-read the same creators for 1-28 October 2026.\nMetrics: GMV = gross merchandise value in USD. GPM = GMV per 1,000 video views (midpoint of the range FastMoss shows). GMV per follower = 28-day GMV / followers.\nStatistics: medians, Spearman correlations and 90% bootstrap confidence intervals (CI). Intervals show precision, not significance. All results are associations, not causes.\nNot collected: other categories, other countries, cross-border sellers (Q6 dropped), individual creator data (not published).","tables":{"oct_audio_share":{"note":"October check. Audio share of October GMV among October sellers (from FastMoss's ranking list).","columns":["n_sellers","n_with_audio_share","n_audio_share_ge_0_5","n_audio_share_0","median_audio_share"],"rows":[[25,24,9,11,0.186]]},"oct_pool_comparison":{"note":"October-list pool. Top-20% GMV share and median GMV per follower by tier for the main sample (December), its October sellers, and the October-list pool (audio share \u003e= 0.5); tiers with fewer than 2 creators are left blank.","columns":["group","gmv_window","n","top20pct_gmv_share","top20_ci90_low","top20_ci90_high","n_Nano","median_gmv_per_follower_Nano","n_Micro","median_gmv_per_follower_Micro","n_Mid","median_gmv_per_follower_Mid","nano_to_micro_ratio","nano_to_micro_ci90_low","nano_to_micro_ci90_high","nano_to_mid_ratio","nano_to_mid_ci90_low","nano_to_mid_ci90_high"],"rows":[["Main sample (holiday lists)","Dec (last 28 days)",70,0.75,0.67,0.792,24,1.6259,24,0.1699,22,0.0209,9.57,4.1,23.45,77.86,24.69,179.25],["Main sample, October sellers","Oct 1-28",25,0.796,0.581,0.872,12,0.0914,8,0.015,5,0.008,6.12,1.19,57.04,11.39,1.65,281.24],["October-list pool, audio share \u003e= 0.5","Oct 1-28",19,0.89,0.664,0.93,9,0.6489,9,0.239,1,null,2.71,0.93,20.19,null,null,null],["October-list pool, audio share \u003e= 0.3","Oct 1-28",38,0.827,0.66,0.91,21,0.6489,16,0.3616,1,null,1.79,0.27,5.52,null,null,null]]},"oct_pool_overview":{"note":"October-list pool. 150 creators sampled from FastMoss October rank lists: how many per tier have audio share \u003e= 0.5 and \u003e= 0.3, median audio share, overlap with the main sample.","columns":["tier","n_listed","n_share_ge_0_5","n_share_ge_0_3","median_audio_share","n_in_main_sample"],"rows":[["Nano",49,9.0,21.0,0.268,0.0],["Micro",50,9.0,16.0,0.165,0.0],["Mid",50,1.0,1.0,0.03,1.0],["All main tiers",149,19.0,38.0,0.09,1.0],["Under 1K followers (no tier)",1,null,null,null,null]]},"oct_q1_concentration":{"note":"October check. Q1 concentration for the 25 creators with October GMV.","columns":["top_pct_of_creators","n_creators","of_total_n","gmv_share","n_also_top_by_followers","ci90_low","ci90_high"],"rows":[[10,7,70,0.859,1,0.704,0.936],[20,14,70,0.967,2,0.909,0.991],[50,35,70,1.0,17,1.0,1.0]]},"oct_q2_efficiency_by_tier":{"note":"October check. Q2 median GMV per follower by tier for October sellers (GPM could not be checked for October).","columns":["metric","tier","n","median","q25","q75","ci90_low","ci90_high"],"rows":[["gmv_per_follower","Nano",12,0.0914,0.017,0.2615,0.0172,0.3237],["gmv_per_follower","Micro",8,0.015,0.0022,0.0249,0.0021,0.0312],["gmv_per_follower","Mid",5,0.008,0.0019,0.0165,0.0002,0.0629]]},"oct_q2_tier_ratios":{"note":"October check. Ratios of October tier medians of GMV per follower, with 90% CI.","columns":["metric","comparison","ratio_of_medians","ci90_low","ci90_high","interval_excludes_1"],"rows":[["gmv_per_follower","Nano / Micro",6.12,1.19,57.04,true],["gmv_per_follower","Micro / Mid",1.86,0.14,32.1,false],["gmv_per_follower","Nano / Mid",11.39,1.65,281.24,true]]},"oct_q3_live_share_by_tier":{"note":"October check. LIVE share of October GMV by tier.","columns":["tier","n","pooled_live_gmv_share","n_with_any_live_gmv","ci90_low","ci90_high"],"rows":[["Nano",12,0.43,1,0.0,0.649],["Micro",8,0.0,0,0.0,0.0],["Mid",5,0.002,1,0.0,0.022]]},"oct_q4_posting_spearman":{"note":"October check. Q4 posting correlations for October.","columns":["x","y","group","n","spearman_rho","ci90_low","ci90_high"],"rows":[["videos_30d","gmv_30d_usd","All main tiers",25,0.69,0.45,0.84],["videos_30d","gmv_30d_usd","Nano",12,0.8,0.46,0.92],["videos_30d","gmv_30d_usd","Micro",8,0.62,-0.01,0.96],["videos_30d","gmv_30d_usd","Mid",5,0.9,0.25,1.0],["videos_30d","gmv_per_video","All main tiers",24,-0.13,-0.47,0.25],["videos_30d","gmv_per_video","Nano",12,0.06,-0.49,0.62],["videos_30d","gmv_per_video","Micro",7,-0.75,-1.0,-0.21],["videos_30d","gmv_per_video","Mid",5,0.8,0.11,1.0]]},"oct_q5_gmv_by_price_band":{"note":"October check. October GMV by product price band.","columns":["price_band","n","median","q25","q75","ci90_low","ci90_high"],"rows":[["\u003c$25",11,118.0,83.0,252.0,81.0,277.0],["$25-49",7,714.0,232.0,1000.0,193.0,1000.0],["$50-99",5,1000.0,350.0,6000.0,50.0,12900.0],["$100+",1,2700.0,2700.0,2700.0,null,null]]},"oct_q5_spearman":{"note":"October check. Q5 correlations for October.","columns":["x","y","n","spearman_rho","ci90_low","ci90_high"],"rows":[["avg_product_price_usd","gmv_30d_usd",24,0.62,0.31,0.82],["avg_commission_rate","gmv_30d_usd",25,-0.04,-0.4,0.34],["avg_commission_rate","gmv_per_follower",25,0.0,-0.37,0.38]]},"oct_same_creators_dec_q2":{"note":"October check. December GMV per follower by tier for the same 25 October sellers, for a like-for-like comparison.","columns":["metric","tier","n","median","q25","q75","ci90_low","ci90_high"],"rows":[["gmv_per_follower","Nano",12,3.6125,1.1346,8.4212,1.1667,7.9615],["gmv_per_follower","Micro",8,0.7322,0.3654,1.6288,0.3186,1.8386],["gmv_per_follower","Mid",5,0.0992,0.0259,0.3012,0.0032,0.3776]]},"oct_sellers_by_tier":{"note":"October check. Number and share of creators in each tier with any October GMV.","columns":["tier","n","n_with_oct_gmv","share_with_oct_gmv"],"rows":[["Nano",24,12,0.5],["Micro",24,8,0.333],["Mid",22,5,0.227],["All main tiers",70,25,0.357]]},"oct_source_agreement":{"note":"October check. Agreement between October GMV from FastMoss's ranking list and from the creator page.","columns":["n_creators","n_same_zero_status","n_both_positive","median_rank_to_core_ratio","n_within_10pct","max_ratio","sum_rank_to_sum_core"],"rows":[[72,70,24,1.04,12,3.43,1.13]]},"oct_vs_dec_totals":{"note":"October check. Same 70 creators re-read for 1-28 October 2026: total GMV in December windows vs October, and how many of the December top 20% sold in October.","columns":["n_creators","total_gmv_dec_usd","total_gmv_oct_usd","oct_to_dec_ratio","median_oct_to_dec_among_oct_sellers","dec_top20pct_n","dec_top20pct_with_oct_gmv","spearman_dec_vs_oct_gmv"],"rows":[[70,1064981.0,31650.0,0.03,0.023,14,9,0.51]]},"q1_concentration":{"note":"Q1. Share of total 28-day GMV earned by the top 10/20/50% of creators ranked by GMV, with 90% bootstrap CI, and how many of them are also top creators by followers. All 70 main-tier creators.","columns":["top_pct_of_creators","n_creators","of_total_n","gmv_share","n_also_top_by_followers","ci90_low","ci90_high"],"rows":[[10,7,70,0.523,1,0.421,0.599],[20,14,70,0.75,2,0.67,0.792],[50,35,70,0.935,17,0.906,0.951]]},"q2_efficiency_by_tier":{"note":"Q2. Median, quartiles and 90% CI by tier for GPM (GMV per 1,000 video views, USD) and 28-day GMV per follower (USD).","columns":["metric","tier","n","median","q25","q75","ci90_low","ci90_high"],"rows":[["gpm","Nano",24,86.78,62.13,125.1788,69.78,110.365],["gpm","Micro",24,54.08,26.2062,82.7275,34.375,72.93],["gpm","Mid",20,115.115,61.345,278.335,88.275,231.095],["gmv_per_follower","Nano",24,1.6259,0.7452,3.6591,1.0292,2.3482],["gmv_per_follower","Micro",24,0.1699,0.0565,0.5575,0.0775,0.3354],["gmv_per_follower","Mid",22,0.0209,0.006,0.0808,0.0103,0.065]]},"q2_tier_ratios":{"note":"Q2. Ratio of tier medians (e.g. Nano / Micro) for GPM and GMV per follower, with 90% CI and whether the interval excludes 1.","columns":["metric","comparison","ratio_of_medians","ci90_low","ci90_high","interval_excludes_1"],"rows":[["gmv_per_follower","Nano / Micro",9.57,4.1,23.45,true],["gmv_per_follower","Micro / Mid",8.13,2.16,23.53,true],["gmv_per_follower","Nano / Mid",77.86,24.69,179.25,true],["gpm","Nano / Micro",1.6,1.11,2.62,true],["gpm","Micro / Mid",0.47,0.22,0.74,true],["gpm","Nano / Mid",0.75,0.38,1.16,false]]},"q3_live_share_by_tier":{"note":"Q3. LIVE share of GMV by tier: pooled share, share without the top LIVE seller, median creator share, counts of video-led / mixed / LIVE-led creators, 90% CI of the pooled share.","columns":["tier","n","pooled_live_gmv_share","pooled_share_excl_top_live_seller","median_live_share","n_with_any_live_gmv","n_video_led","n_mixed","n_live_led","ci90_low","ci90_high"],"rows":[["Nano",24,0.321,0.18,0.0,3,21,2,1,0.003,0.481],["Micro",24,0.0,null,0.0,0,24,0,0,0.0,0.0],["Mid",22,0.019,0.004,0.0,3,20,0,2,0.0,0.063]]},"q4_posting_spearman":{"note":"Q4. Spearman correlation of videos posted in the window with total GMV and with GMV per posted video, for all tiers and each tier, with 90% CI.","columns":["x","y","group","n","spearman_rho","ci90_low","ci90_high"],"rows":[["videos_30d","gmv_30d_usd","All main tiers",70,0.52,0.35,0.66],["videos_30d","gmv_30d_usd","Nano",24,0.65,0.34,0.83],["videos_30d","gmv_30d_usd","Micro",24,0.6,0.35,0.76],["videos_30d","gmv_30d_usd","Mid",22,0.35,-0.06,0.67],["videos_30d","gmv_per_video","All main tiers",68,-0.35,-0.51,-0.18],["videos_30d","gmv_per_video","Nano",24,-0.28,-0.58,0.1],["videos_30d","gmv_per_video","Micro",24,-0.31,-0.6,0.01],["videos_30d","gmv_per_video","Mid",20,-0.18,-0.57,0.23]]},"q5_gmv_by_price_band":{"note":"Q5. Median 28-day GMV (USD) by the creator's average product price band, with quartiles and 90% CI.","columns":["price_band","n","median","q25","q75","ci90_low","ci90_high"],"rows":[["\u003c$25",9,2100.0,1300.0,6700.0,1300.0,6700.0],["$25-49",20,1950.0,956.0,4450.0,1000.0,3650.0],["$50-99",24,4800.0,2475.0,10850.0,3250.0,8707.0],["$100+",17,11500.0,6000.0,41400.0,8700.0,28000.0]]},"q5_spearman":{"note":"Q5. Spearman correlation of average product price and average commission rate with GMV and GMV per follower, with 90% CI.","columns":["x","y","n","spearman_rho","ci90_low","ci90_high"],"rows":[["avg_product_price_usd","gmv_30d_usd",70,0.4,0.21,0.56],["avg_commission_rate","gmv_30d_usd",70,-0.04,-0.24,0.15],["avg_commission_rate","gmv_per_follower",70,0.07,-0.13,0.27]]},"q7_content_type":{"note":"Q7. Hand-labeled top-selling audio videos by content type: number of videos and creators, median GMV per 1,000 views and median video GMV with quartiles and 90% CI; also medians using high-confidence labels only.","columns":["content_type","n_videos","n_creators","n_low_confidence","enough_to_compare","gmv_per_1k_views_median","gmv_per_1k_views_q25","gmv_per_1k_views_q75","gmv_per_1k_views_median_high_conf_only","video_gmv_usd_median","video_gmv_usd_q25","video_gmv_usd_q75","video_gmv_usd_median_high_conf_only","gmv_per_1k_views_ci90_low","gmv_per_1k_views_ci90_high"],"rows":[["unboxing_review",64,39,9,true,53.8,28.7,103.0,52.7,531.0,243.4,1775.0,475.0,38.7,76.6],["tutorial_demo",12,8,6,true,47.6,35.5,106.5,74.6,1850.0,979.6,4450.0,2450.0,36.3,105.0],["performance_cover",10,4,0,true,31.4,18.7,71.3,31.4,499.0,291.7,873.6,499.0,16.6,83.0],["lifestyle_skit",9,5,6,true,72.6,24.6,103.5,72.6,302.3,127.1,900.0,330.0,22.5,103.5],["comparison",5,4,2,true,197.7,91.7,315.8,315.8,1400.0,1100.0,1800.0,1400.0,49.6,583.3],["promo_deal",3,2,2,false,null,null,null,null,null,null,null,null,null,null]]},"q7_excluded_check":{"note":"Q7. Median video GMV of labeled videos vs videos excluded from labeling, to check that exclusions are not the best sellers.","columns":["group","n_videos","median_video_gmv_usd","q25","q75"],"rows":[["used",103,789.2,253.5,2000.0],["not_watchable_or_other",11,1600.0,298.7,3000.0]]},"q7_label_coverage":{"note":"Q7. How many videos were labeled, excluded (not watchable or other) or labeled with low confidence.","columns":["item","count"],"rows":[["audio_videos_in_sheet",114],["not_watchable_or_other",11],["labeled_and_used",103],["labeled_low_confidence",25],["creators_with_used_videos",52]]},"q7_ratio_vs_unboxing":{"note":"Q7. Ratio of each content type's median GMV per 1,000 views to unboxing/review, with 90% CI.","columns":["comparison","ratio_of_medians","ci90_low","ci90_high","interval_excludes_1"],"rows":[["tutorial_demo / unboxing_review",0.89,0.59,1.95,false],["performance_cover / unboxing_review",0.58,0.28,1.55,false],["lifestyle_skit / unboxing_review",1.35,0.36,1.97,false],["comparison / unboxing_review",3.68,0.71,7.84,false]]},"q7_type_by_tier":{"note":"Q7. Number of labeled videos by content type and tier.","columns":["content_type","Nano","Micro","Mid","Macro"],"rows":[["comparison",0,2,3,0],["lifestyle_skit",4,3,2,0],["performance_cover",2,8,0,0],["promo_deal",1,2,0,0],["tutorial_demo",2,2,6,2],["unboxing_review",26,27,9,2]]},"robustness_leave_one_out":{"note":"Robustness. Each headline result on the full sample, and its minimum and maximum when any single creator is dropped.","columns":["result","full_sample","min_dropping_one","max_dropping_one","n_full"],"rows":[["Q1 top 20% creators' share of GMV",0.75,0.732,0.761,70],["Q2 median GPM: Nano",86.78,81.82,91.74,70],["Q2 median GPM: Micro",54.08,50.44,57.72,70],["Q2 median GPM: Mid",115.115,111.34,118.89,70],["Q2 median GMV per follower: Nano",1.6259,1.566,1.6857,70],["Q2 median GMV per follower: Micro",0.1699,0.1599,0.1798,70],["Q2 median GMV per follower: Mid",0.0209,0.0159,0.0259,70],["Q3 LIVE share of GMV: Nano",0.321,0.18,0.366,70],["Q3 LIVE share of GMV: Micro",0.0,0.0,0.0,70],["Q3 LIVE share of GMV: Mid",0.019,0.004,0.025,70],["Q4 Spearman videos_30d vs gmv_30d_usd",0.52,0.5,0.55,70],["Q4 Spearman videos_30d vs gmv_per_video",-0.35,-0.39,-0.32,70],["Q5 Spearman avg_product_price_usd vs gmv_30d_usd",0.4,0.37,0.44,70],["Q5 Spearman avg_commission_rate vs gmv_30d_usd",-0.04,-0.09,-0.01,70],["Q5 Spearman avg_commission_rate vs gmv_per_follower",0.07,0.03,0.1,70]]},"sample_overview":{"note":"Number of creators per follower tier; Macro (2 creators) is not in tier comparisons.","columns":["tier","n","in_main_comparison"],"rows":[["Nano",24,true],["Micro",24,true],["Mid",22,true],["Macro",2,false]]},"sensitivity_check":{"note":"Robustness. Headline results for the analysed sample vs all screened creators with audio share \u003e= 0.5 and \u003e= 0.3.","columns":["group","n","top20pct_gmv_share","median_gmv_per_follower_Nano","median_gmv_per_follower_Micro","median_gmv_per_follower_Mid"],"rows":[["analysed sample (share\u003e=0.5, systematic sample)",70,0.75,1.6259,0.1699,0.0209],["all screened creators with share\u003e=0.5",75,0.751,1.566,0.1645,0.0209],["all screened creators with share\u003e=0.3",137,0.724,1.704,0.2794,0.0202]]}}}</script>
+<script id="dashboard-data" type="application/json">{"context":"Data: FastMoss estimates (a third-party TikTok Shop analytics tool), not official TikTok data.\nSample: 70 US TikTok Shop creators who mainly sell audio electronics (at least 50% of 28-day GMV from audio): Nano 1K-10K followers (24), Micro 10K-100K (24), Mid 100K-1M (22). Macro (1M+, 2 creators) is excluded from comparisons.\nWindow: 28-day windows ending 8 or 10 December 2026; both include Black Friday. Columns named *_30d hold these 28-day values. A robustness check re-read the same creators for 1-28 October 2026.\nMetrics: GMV = gross merchandise value in USD. GPM = GMV per 1,000 video views (midpoint of the range FastMoss shows). GMV per follower = 28-day GMV / followers.\nStatistics: medians, Spearman correlations and 90% bootstrap confidence intervals (CI). Intervals show precision, not significance. All results are associations, not causes.\nNot collected: other categories, other countries, cross-border sellers (Q6 dropped), individual creator data (not published).","tables":{"oct_audio_share":{"note":"October check. Audio share of October GMV among October sellers (from FastMoss's ranking list).","columns":["n_sellers","n_with_audio_share","n_audio_share_ge_0_5","n_audio_share_0","median_audio_share"],"rows":[[25,24,9,11,0.186]]},"oct_pool_comparison":{"note":"October-list pool. Top-20% GMV share and median GMV per follower by tier for the main sample (December), its October sellers, and the October-list pool (audio share \u003e= 0.5); tiers with fewer than 2 creators are left blank.","columns":["group","gmv_window","n","top20pct_gmv_share","top20_ci90_low","top20_ci90_high","n_Nano","median_gmv_per_follower_Nano","n_Micro","median_gmv_per_follower_Micro","n_Mid","median_gmv_per_follower_Mid","nano_to_micro_ratio","nano_to_micro_ci90_low","nano_to_micro_ci90_high","nano_to_mid_ratio","nano_to_mid_ci90_low","nano_to_mid_ci90_high"],"rows":[["Main sample (holiday lists)","Dec (last 28 days)",70,0.75,0.67,0.792,24,1.6259,24,0.1699,22,0.0209,9.57,4.1,23.45,77.86,24.69,179.25],["Main sample, October sellers","Oct 1-28",25,0.796,0.581,0.872,12,0.0914,8,0.015,5,0.008,6.12,1.19,57.04,11.39,1.65,281.24],["October-list pool, audio share \u003e= 0.5","Oct 1-28",19,0.89,0.664,0.93,9,0.6489,9,0.239,1,null,2.71,0.93,20.19,null,null,null],["October-list pool, audio share \u003e= 0.3","Oct 1-28",38,0.827,0.66,0.91,21,0.6489,16,0.3616,1,null,1.79,0.27,5.52,null,null,null]]},"oct_pool_overview":{"note":"October-list pool. 150 creators sampled from FastMoss October rank lists: how many per tier have audio share \u003e= 0.5 and \u003e= 0.3, median audio share, overlap with the main sample.","columns":["tier","n_listed","n_share_ge_0_5","n_share_ge_0_3","median_audio_share","n_in_main_sample"],"rows":[["Nano",49,9.0,21.0,0.268,0.0],["Micro",50,9.0,16.0,0.165,0.0],["Mid",50,1.0,1.0,0.03,1.0],["All main tiers",149,19.0,38.0,0.09,1.0],["Under 1K followers (no tier)",1,null,null,null,null]]},"oct_q1_concentration":{"note":"October check. Q1 concentration of October GMV across all 70 main-tier creators (45 had no October GMV).","columns":["top_pct_of_creators","n_creators","of_total_n","gmv_share","n_also_top_by_followers","ci90_low","ci90_high"],"rows":[[10,7,70,0.859,1,0.704,0.936],[20,14,70,0.967,2,0.909,0.991],[50,35,70,1.0,17,1.0,1.0]]},"oct_q1_concentration_curve":{"note":"October check. Cumulative share of October GMV by creator rank (largest first) for all 70 main-tier creators. No GMV amounts.","columns":["rank","creator_share","cum_gmv_share"],"rows":[[1,0.0143,0.408],[2,0.0286,0.597],[3,0.0429,0.682],[4,0.0571,0.746],[5,0.0714,0.796],[6,0.0857,0.828],[7,0.1,0.859],[8,0.1143,0.891],[9,0.1286,0.914],[10,0.1429,0.932],[11,0.1571,0.943],[12,0.1714,0.952],[13,0.1857,0.96],[14,0.2,0.967],[15,0.2143,0.974],[16,0.2286,0.98],[17,0.2429,0.984],[18,0.2571,0.988],[19,0.2714,0.99],[20,0.2857,0.993],[21,0.3,0.996],[22,0.3143,0.997],[23,0.3286,0.999],[24,0.3429,0.999],[25,0.3571,1.0],[26,0.3714,1.0],[27,0.3857,1.0],[28,0.4,1.0],[29,0.4143,1.0],[30,0.4286,1.0],[31,0.4429,1.0],[32,0.4571,1.0],[33,0.4714,1.0],[34,0.4857,1.0],[35,0.5,1.0],[36,0.5143,1.0],[37,0.5286,1.0],[38,0.5429,1.0],[39,0.5571,1.0],[40,0.5714,1.0],[41,0.5857,1.0],[42,0.6,1.0],[43,0.6143,1.0],[44,0.6286,1.0],[45,0.6429,1.0],[46,0.6571,1.0],[47,0.6714,1.0],[48,0.6857,1.0],[49,0.7,1.0],[50,0.7143,1.0],[51,0.7286,1.0],[52,0.7429,1.0],[53,0.7571,1.0],[54,0.7714,1.0],[55,0.7857,1.0],[56,0.8,1.0],[57,0.8143,1.0],[58,0.8286,1.0],[59,0.8429,1.0],[60,0.8571,1.0],[61,0.8714,1.0],[62,0.8857,1.0],[63,0.9,1.0],[64,0.9143,1.0],[65,0.9286,1.0],[66,0.9429,1.0],[67,0.9571,1.0],[68,0.9714,1.0],[69,0.9857,1.0],[70,1.0,1.0]]},"oct_q2_efficiency_by_tier":{"note":"October check. Q2 median GMV per follower by tier for October sellers (GPM could not be checked for October).","columns":["metric","tier","n","median","q25","q75","ci90_low","ci90_high"],"rows":[["gmv_per_follower","Nano",12,0.0914,0.017,0.2615,0.0172,0.3237],["gmv_per_follower","Micro",8,0.015,0.0022,0.0249,0.0021,0.0312],["gmv_per_follower","Mid",5,0.008,0.0019,0.0165,0.0002,0.0629]]},"oct_q2_tier_ratios":{"note":"October check. Ratios of October tier medians of GMV per follower, with 90% CI.","columns":["metric","comparison","ratio_of_medians","ci90_low","ci90_high","interval_excludes_1"],"rows":[["gmv_per_follower","Nano / Micro",6.12,1.19,57.04,true],["gmv_per_follower","Micro / Mid",1.86,0.14,32.1,false],["gmv_per_follower","Nano / Mid",11.39,1.65,281.24,true]]},"oct_q3_live_share_by_tier":{"note":"October check. LIVE share of October GMV by tier.","columns":["tier","n","pooled_live_gmv_share","n_with_any_live_gmv","ci90_low","ci90_high"],"rows":[["Nano",12,0.43,1,0.0,0.649],["Micro",8,0.0,0,0.0,0.0],["Mid",5,0.002,1,0.0,0.022]]},"oct_q4_posting_spearman":{"note":"October check. Q4 posting correlations for October.","columns":["x","y","group","n","spearman_rho","ci90_low","ci90_high"],"rows":[["videos_30d","gmv_30d_usd","All main tiers",25,0.69,0.45,0.84],["videos_30d","gmv_30d_usd","Nano",12,0.8,0.46,0.92],["videos_30d","gmv_30d_usd","Micro",8,0.62,-0.01,0.96],["videos_30d","gmv_30d_usd","Mid",5,0.9,0.25,1.0],["videos_30d","gmv_per_video","All main tiers",24,-0.13,-0.47,0.25],["videos_30d","gmv_per_video","Nano",12,0.06,-0.49,0.62],["videos_30d","gmv_per_video","Micro",7,-0.75,-1.0,-0.21],["videos_30d","gmv_per_video","Mid",5,0.8,0.11,1.0]]},"oct_q5_gmv_by_price_band":{"note":"October check. October GMV by product price band.","columns":["price_band","n","median","q25","q75","ci90_low","ci90_high"],"rows":[["\u003c$25",11,118.0,83.0,252.0,81.0,277.0],["$25-49",7,714.0,232.0,1000.0,193.0,1000.0],["$50-99",5,1000.0,350.0,6000.0,50.0,12900.0],["$100+",1,2700.0,2700.0,2700.0,null,null]]},"oct_q5_spearman":{"note":"October check. Q5 correlations for October.","columns":["x","y","n","spearman_rho","ci90_low","ci90_high"],"rows":[["avg_product_price_usd","gmv_30d_usd",24,0.62,0.31,0.82],["avg_commission_rate","gmv_30d_usd",25,-0.04,-0.4,0.34],["avg_commission_rate","gmv_per_follower",25,0.0,-0.37,0.38]]},"oct_same_creators_dec_q2":{"note":"October check. December GMV per follower by tier for the same 25 October sellers, for a like-for-like comparison.","columns":["metric","tier","n","median","q25","q75","ci90_low","ci90_high"],"rows":[["gmv_per_follower","Nano",12,3.6125,1.1346,8.4212,1.1667,7.9615],["gmv_per_follower","Micro",8,0.7322,0.3654,1.6288,0.3186,1.8386],["gmv_per_follower","Mid",5,0.0992,0.0259,0.3012,0.0032,0.3776]]},"oct_sellers_by_tier":{"note":"October check. Number and share of creators in each tier with any October GMV.","columns":["tier","n","n_with_oct_gmv","share_with_oct_gmv"],"rows":[["Nano",24,12,0.5],["Micro",24,8,0.333],["Mid",22,5,0.227],["All main tiers",70,25,0.357]]},"oct_source_agreement":{"note":"October check. Agreement between October GMV from FastMoss's ranking list and from the creator page.","columns":["n_creators","n_same_zero_status","n_both_positive","median_rank_to_core_ratio","n_within_10pct","max_ratio","sum_rank_to_sum_core"],"rows":[[72,70,24,1.04,12,3.43,1.13]]},"oct_vs_dec_totals":{"note":"October check. Same 70 creators re-read for 1-28 October 2026: total GMV in December windows vs October, and how many of the December top 20% sold in October.","columns":["n_creators","total_gmv_dec_usd","total_gmv_oct_usd","oct_to_dec_ratio","median_oct_to_dec_among_oct_sellers","dec_top20pct_n","dec_top20pct_with_oct_gmv","spearman_dec_vs_oct_gmv"],"rows":[[70,1064981.0,31650.0,0.03,0.023,14,9,0.51]]},"q1_concentration":{"note":"Q1. Share of total 28-day GMV earned by the top 10/20/50% of creators ranked by GMV, with 90% bootstrap CI, and how many of them are also top creators by followers. All 70 main-tier creators.","columns":["top_pct_of_creators","n_creators","of_total_n","gmv_share","n_also_top_by_followers","ci90_low","ci90_high"],"rows":[[10,7,70,0.523,1,0.421,0.599],[20,14,70,0.75,2,0.67,0.792],[50,35,70,0.935,17,0.906,0.951]]},"q1_concentration_curve":{"note":"Q1. Cumulative share of 28-day GMV by creator rank (largest first) for the 70 main-tier creators: rank, share of creators, cumulative share of GMV. No GMV amounts.","columns":["rank","creator_share","cum_gmv_share"],"rows":[[1,0.0143,0.124],[2,0.0286,0.212],[3,0.0429,0.279],[4,0.0571,0.346],[5,0.0714,0.406],[6,0.0857,0.465],[7,0.1,0.523],[8,0.1143,0.574],[9,0.1286,0.617],[10,0.1429,0.656],[11,0.1571,0.687],[12,0.1714,0.713],[13,0.1857,0.733],[14,0.2,0.75],[15,0.2143,0.765],[16,0.2286,0.779],[17,0.2429,0.793],[18,0.2571,0.804],[19,0.2714,0.815],[20,0.2857,0.826],[21,0.3,0.837],[22,0.3143,0.847],[23,0.3286,0.857],[24,0.3429,0.866],[25,0.3571,0.875],[26,0.3714,0.883],[27,0.3857,0.891],[28,0.4,0.897],[29,0.4143,0.903],[30,0.4286,0.909],[31,0.4429,0.914],[32,0.4571,0.92],[33,0.4714,0.925],[34,0.4857,0.93],[35,0.5,0.935],[36,0.5143,0.939],[37,0.5286,0.943],[38,0.5429,0.946],[39,0.5571,0.95],[40,0.5714,0.953],[41,0.5857,0.956],[42,0.6,0.959],[43,0.6143,0.962],[44,0.6286,0.965],[45,0.6429,0.967],[46,0.6571,0.969],[47,0.6714,0.971],[48,0.6857,0.974],[49,0.7,0.976],[50,0.7143,0.978],[51,0.7286,0.98],[52,0.7429,0.982],[53,0.7571,0.983],[54,0.7714,0.985],[55,0.7857,0.986],[56,0.8,0.988],[57,0.8143,0.989],[58,0.8286,0.99],[59,0.8429,0.991],[60,0.8571,0.993],[61,0.8714,0.994],[62,0.8857,0.995],[63,0.9,0.996],[64,0.9143,0.997],[65,0.9286,0.997],[66,0.9429,0.998],[67,0.9571,0.999],[68,0.9714,0.999],[69,0.9857,1.0],[70,1.0,1.0]]},"q2_efficiency_by_tier":{"note":"Q2. Median, quartiles and 90% CI by tier for GPM (GMV per 1,000 video views, USD) and 28-day GMV per follower (USD).","columns":["metric","tier","n","median","q25","q75","ci90_low","ci90_high"],"rows":[["gpm","Nano",24,86.78,62.13,125.1788,69.78,110.365],["gpm","Micro",24,54.08,26.2062,82.7275,34.375,72.93],["gpm","Mid",20,115.115,61.345,278.335,88.275,231.095],["gmv_per_follower","Nano",24,1.6259,0.7452,3.6591,1.0292,2.3482],["gmv_per_follower","Micro",24,0.1699,0.0565,0.5575,0.0775,0.3354],["gmv_per_follower","Mid",22,0.0209,0.006,0.0808,0.0103,0.065]]},"q2_tier_ratios":{"note":"Q2. Ratio of tier medians (e.g. Nano / Micro) for GPM and GMV per follower, with 90% CI and whether the interval excludes 1.","columns":["metric","comparison","ratio_of_medians","ci90_low","ci90_high","interval_excludes_1"],"rows":[["gmv_per_follower","Nano / Micro",9.57,4.1,23.45,true],["gmv_per_follower","Micro / Mid",8.13,2.16,23.53,true],["gmv_per_follower","Nano / Mid",77.86,24.69,179.25,true],["gpm","Nano / Micro",1.6,1.11,2.62,true],["gpm","Micro / Mid",0.47,0.22,0.74,true],["gpm","Nano / Mid",0.75,0.38,1.16,false]]},"q3_live_share_by_tier":{"note":"Q3. LIVE share of GMV by tier: pooled share, share without the top LIVE seller, median creator share, counts of video-led / mixed / LIVE-led creators, 90% CI of the pooled share.","columns":["tier","n","pooled_live_gmv_share","pooled_share_excl_top_live_seller","median_live_share","n_with_any_live_gmv","n_video_led","n_mixed","n_live_led","ci90_low","ci90_high"],"rows":[["Nano",24,0.321,0.18,0.0,3,21,2,1,0.003,0.481],["Micro",24,0.0,null,0.0,0,24,0,0,0.0,0.0],["Mid",22,0.019,0.004,0.0,3,20,0,2,0.0,0.063]]},"q4_posting_spearman":{"note":"Q4. Spearman correlation of videos posted in the window with total GMV and with GMV per posted video, for all tiers and each tier, with 90% CI.","columns":["x","y","group","n","spearman_rho","ci90_low","ci90_high"],"rows":[["videos_30d","gmv_30d_usd","All main tiers",70,0.52,0.35,0.66],["videos_30d","gmv_30d_usd","Nano",24,0.65,0.34,0.83],["videos_30d","gmv_30d_usd","Micro",24,0.6,0.35,0.76],["videos_30d","gmv_30d_usd","Mid",22,0.35,-0.06,0.67],["videos_30d","gmv_per_video","All main tiers",68,-0.35,-0.51,-0.18],["videos_30d","gmv_per_video","Nano",24,-0.28,-0.58,0.1],["videos_30d","gmv_per_video","Micro",24,-0.31,-0.6,0.01],["videos_30d","gmv_per_video","Mid",20,-0.18,-0.57,0.23]]},"q5_gmv_by_price_band":{"note":"Q5. Median 28-day GMV (USD) by the creator's average product price band, with quartiles and 90% CI.","columns":["price_band","n","median","q25","q75","ci90_low","ci90_high"],"rows":[["\u003c$25",9,2100.0,1300.0,6700.0,1300.0,6700.0],["$25-49",20,1950.0,956.0,4450.0,1000.0,3650.0],["$50-99",24,4800.0,2475.0,10850.0,3250.0,8707.0],["$100+",17,11500.0,6000.0,41400.0,8700.0,28000.0]]},"q5_spearman":{"note":"Q5. Spearman correlation of average product price and average commission rate with GMV and GMV per follower, with 90% CI.","columns":["x","y","n","spearman_rho","ci90_low","ci90_high"],"rows":[["avg_product_price_usd","gmv_30d_usd",70,0.4,0.21,0.56],["avg_commission_rate","gmv_30d_usd",70,-0.04,-0.24,0.15],["avg_commission_rate","gmv_per_follower",70,0.07,-0.13,0.27]]},"q7_content_type":{"note":"Q7. Hand-labeled top-selling audio videos by content type: number of videos and creators, median GMV per 1,000 views and median video GMV with quartiles and 90% CI; also medians using high-confidence labels only.","columns":["content_type","n_videos","n_creators","n_low_confidence","enough_to_compare","gmv_per_1k_views_median","gmv_per_1k_views_q25","gmv_per_1k_views_q75","gmv_per_1k_views_median_high_conf_only","video_gmv_usd_median","video_gmv_usd_q25","video_gmv_usd_q75","video_gmv_usd_median_high_conf_only","gmv_per_1k_views_ci90_low","gmv_per_1k_views_ci90_high"],"rows":[["unboxing_review",64,39,9,true,53.8,28.7,103.0,52.7,531.0,243.4,1775.0,475.0,38.7,76.6],["tutorial_demo",12,8,6,true,47.6,35.5,106.5,74.6,1850.0,979.6,4450.0,2450.0,36.3,105.0],["performance_cover",10,4,0,true,31.4,18.7,71.3,31.4,499.0,291.7,873.6,499.0,16.6,83.0],["lifestyle_skit",9,5,6,true,72.6,24.6,103.5,72.6,302.3,127.1,900.0,330.0,22.5,103.5],["comparison",5,4,2,true,197.7,91.7,315.8,315.8,1400.0,1100.0,1800.0,1400.0,49.6,583.3],["promo_deal",3,2,2,false,null,null,null,null,null,null,null,null,null,null]]},"q7_excluded_check":{"note":"Q7. Median video GMV of labeled videos vs videos excluded from labeling, to check that exclusions are not the best sellers.","columns":["group","n_videos","median_video_gmv_usd","q25","q75"],"rows":[["used",103,789.2,253.5,2000.0],["not_watchable_or_other",11,1600.0,298.7,3000.0]]},"q7_label_coverage":{"note":"Q7. How many videos were labeled, excluded (not watchable or other) or labeled with low confidence.","columns":["item","count"],"rows":[["audio_videos_in_sheet",114],["not_watchable_or_other",11],["labeled_and_used",103],["labeled_low_confidence",25],["creators_with_used_videos",52]]},"q7_ratio_vs_unboxing":{"note":"Q7. Ratio of each content type's median GMV per 1,000 views to unboxing/review, with 90% CI.","columns":["comparison","ratio_of_medians","ci90_low","ci90_high","interval_excludes_1"],"rows":[["tutorial_demo / unboxing_review",0.89,0.59,1.95,false],["performance_cover / unboxing_review",0.58,0.28,1.55,false],["lifestyle_skit / unboxing_review",1.35,0.36,1.97,false],["comparison / unboxing_review",3.68,0.71,7.84,false]]},"q7_type_by_tier":{"note":"Q7. Number of labeled videos by content type and tier.","columns":["content_type","Nano","Micro","Mid","Macro"],"rows":[["comparison",0,2,3,0],["lifestyle_skit",4,3,2,0],["performance_cover",2,8,0,0],["promo_deal",1,2,0,0],["tutorial_demo",2,2,6,2],["unboxing_review",26,27,9,2]]},"robustness_leave_one_out":{"note":"Robustness. Each headline result on the full sample, and its minimum and maximum when any single creator is dropped.","columns":["result","full_sample","min_dropping_one","max_dropping_one","n_full"],"rows":[["Q1 top 20% creators' share of GMV",0.75,0.732,0.761,70],["Q2 median GPM: Nano",86.78,81.82,91.74,70],["Q2 median GPM: Micro",54.08,50.44,57.72,70],["Q2 median GPM: Mid",115.115,111.34,118.89,70],["Q2 median GMV per follower: Nano",1.6259,1.566,1.6857,70],["Q2 median GMV per follower: Micro",0.1699,0.1599,0.1798,70],["Q2 median GMV per follower: Mid",0.0209,0.0159,0.0259,70],["Q3 LIVE share of GMV: Nano",0.321,0.18,0.366,70],["Q3 LIVE share of GMV: Micro",0.0,0.0,0.0,70],["Q3 LIVE share of GMV: Mid",0.019,0.004,0.025,70],["Q4 Spearman videos_30d vs gmv_30d_usd",0.52,0.5,0.55,70],["Q4 Spearman videos_30d vs gmv_per_video",-0.35,-0.39,-0.32,70],["Q5 Spearman avg_product_price_usd vs gmv_30d_usd",0.4,0.37,0.44,70],["Q5 Spearman avg_commission_rate vs gmv_30d_usd",-0.04,-0.09,-0.01,70],["Q5 Spearman avg_commission_rate vs gmv_per_follower",0.07,0.03,0.1,70]]},"sample_overview":{"note":"Number of creators per follower tier; Macro (2 creators) is not in tier comparisons.","columns":["tier","n","in_main_comparison"],"rows":[["Nano",24,true],["Micro",24,true],["Mid",22,true],["Macro",2,false]]},"sensitivity_check":{"note":"Robustness. Headline results for the analysed sample vs all screened creators with audio share \u003e= 0.5 and \u003e= 0.3.","columns":["group","n","top20pct_gmv_share","median_gmv_per_follower_Nano","median_gmv_per_follower_Micro","median_gmv_per_follower_Mid"],"rows":[["analysed sample (share\u003e=0.5, systematic sample)",70,0.75,1.6259,0.1699,0.0209],["all screened creators with share\u003e=0.5",75,0.751,1.566,0.1645,0.0209],["all screened creators with share\u003e=0.3",137,0.724,1.704,0.2794,0.0202]]}}}</script>
 <script>
 (function () {
   "use strict";
@@ -367,50 +616,56 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
   var TIERS = ["Nano", "Micro", "Mid"];
   var TIER_VAR = { Nano: "--tier-nano", Micro: "--tier-micro", Mid: "--tier-mid" };
   var TIER_RANGE = { Nano: "1K-10K followers", Micro: "10K-100K followers", Mid: "100K-1M followers" };
+  var TIER_SHORT = { Nano: "1K-10K", Micro: "10K-100K", Mid: "100K-1M" };
   var TYPE_NAMES = {
     unboxing_review: "Unboxing / review", tutorial_demo: "Tutorial / demo",
     performance_cover: "Performance / cover", lifestyle_skit: "Lifestyle skit",
     comparison: "Comparison", promo_deal: "Promo / deal"
   };
   var selected = { Nano: true, Micro: true, Mid: true };
+  var win = "dec";
 
   // ---------- data helpers ----------
   function rows(name) {
-    var t = T[name];
+    var t = name && T[name];
+    if (!t) return [];
     return t.rows.map(function (r) {
       var o = {};
       t.columns.forEach(function (c, i) { o[c] = r[i]; });
       return o;
     });
   }
+  // Table for the current data window: "x" in December, "oct_x" in October (null if none).
+  function W(name) {
+    if (win === "dec") return T[name] ? name : null;
+    return T["oct_" + name] ? "oct_" + name : null;
+  }
+  function wrows(name) { return rows(W(name)); }
+  function first(list, pred) { for (var i = 0; i < list.length; i++) if (pred(list[i])) return list[i]; return null; }
   function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
   function tierColor(t) { return cssVar(TIER_VAR[t]); }
+  function has(v) { return v !== null && v !== undefined; }
 
   // ---------- formatting ----------
   function usd(v) {
-    if (v === null || v === undefined) return "";
+    if (!has(v)) return "";
     var a = Math.abs(v);
     if (a >= 1000) return "$" + Math.round(v).toLocaleString("en-US");
     if (a >= 10) return "$" + Math.round(v);
-    if (a >= 1) return "$" + v.toFixed(2);
+    if (a >= 0.1) return "$" + v.toFixed(2);
     return "$" + Number(v.toPrecision(2));
   }
-  function usdShort(v) {
-    if (v >= 1000) return "$" + (v / 1000) + "K";
-    if (v >= 1) return "$" + v;
-    return "$" + v;
-  }
+  function usdShort(v) { return v >= 1000 ? "$" + (v / 1000) + "K" : "$" + v; }
   function pct(v) {
-    if (v === null || v === undefined) return "";
+    if (!has(v)) return "";
     var p = v * 100;
     if (p === 0) return "0%";
     return (Math.abs(p) < 10 ? p.toFixed(1) : Math.round(p)) + "%";
   }
-  function rho(v) {
-    if (v === null || v === undefined) return "";
-    return (v < 0 ? "−" : "") + Math.abs(v).toFixed(2);
-  }
-  function ratio(v) { return v === null || v === undefined ? "" : (v >= 10 ? v.toFixed(1) : v.toFixed(2)) + "×"; }
+  function rho(v) { return has(v) ? (v < 0 ? "−" : "") + Math.abs(v).toFixed(2) : ""; }
+  function ratio(v) { return has(v) ? (v >= 10 ? v.toFixed(1) : v.toFixed(2)) + "×" : ""; }
+  function intComma(v) { return Math.round(v).toLocaleString("en-US"); }
+  function interval(lo, hi, f) { return has(lo) && has(hi) ? f(lo) + " to " + f(hi) : "n/a"; }
 
   // ---------- tooltip ----------
   var tip = document.getElementById("tooltip");
@@ -445,8 +700,20 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
     tip.style.top = Math.max(8, top) + "px";
   }
   function hideTip() { tip.style.display = "none"; }
+  function tipHandlers(node, spec, anchor) {
+    function show(evt) {
+      var px, py;
+      if (evt && evt.clientX !== undefined && evt.type !== "focus") { px = evt.clientX; py = evt.clientY; }
+      else { var b = (anchor || node).getBoundingClientRect(); px = b.left + b.width * 0.55; py = b.top + b.height / 2; }
+      showTip(typeof spec === "function" ? spec() : spec, px, py);
+    }
+    node.addEventListener("pointermove", show);
+    node.addEventListener("focus", show);
+    node.addEventListener("pointerleave", hideTip);
+    node.addEventListener("blur", hideTip);
+  }
 
-  // ---------- SVG helpers ----------
+  // ---------- DOM / SVG helpers ----------
   function el(name, attrs, parent) {
     var n = document.createElementNS(SVGNS, name);
     for (var k in attrs) n.setAttribute(k, attrs[k]);
@@ -460,26 +727,36 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
     t.textContent = s;
     return t;
   }
+  function h(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function emptyBox(container, msg) {
+    container.textContent = "";
+    container.appendChild(h("div", "empty", msg));
+  }
   function makeScale(sc, x0, x1) {
     if (sc.type === "log") {
       var l0 = Math.log10(sc.min), l1 = Math.log10(sc.max);
-      return function (v) { return x0 + (Math.log10(Math.max(v, sc.min)) - l0) / (l1 - l0) * (x1 - x0); };
+      var f = function (v) { return x0 + (Math.log10(Math.min(Math.max(v, sc.min), sc.max)) - l0) / (l1 - l0) * (x1 - x0); };
+      f.invert = function (px) { return Math.pow(10, l0 + (px - x0) / (x1 - x0) * (l1 - l0)); };
+      return f;
     }
-    return function (v) { return x0 + (Math.min(Math.max(v, sc.min), sc.max) - sc.min) / (sc.max - sc.min) * (x1 - x0); };
+    var g = function (v) { return x0 + (Math.min(Math.max(v, sc.min), sc.max) - sc.min) / (sc.max - sc.min) * (x1 - x0); };
+    g.invert = function (px) { return sc.min + (px - x0) / (x1 - x0) * (sc.max - sc.min); };
+    return g;
+  }
+  function svgPoint(svg, width, evt) {
+    var r = svg.getBoundingClientRect();
+    return { x: (evt.clientX - r.left) * (width / r.width), y: (evt.clientY - r.top) * (width / r.width) };
   }
 
   // Dot (or bar) + 90% interval chart, one row per group.
-  // cfg: {rows:[{label, sub, v, lo, hi, color, tipTitle, tipLines}], scale:{type,min,max,ticks,fmt},
-  //       ref:{v,label}, valueFmt, bars:bool, aria}
   function intervalChart(container, cfg) {
     container.textContent = "";
-    if (!cfg.rows.length) {
-      var e = document.createElement("div");
-      e.className = "empty";
-      e.textContent = "No tier selected.";
-      container.appendChild(e);
-      return;
-    }
+    if (!cfg.rows.length) { emptyBox(container, cfg.emptyText || "No tier selected."); return; }
     var width = Math.max(280, container.clientWidth || 480);
     var labelW = Math.min(cfg.labelW || 130, Math.round(width * 0.4));
     var valueW = 62;
@@ -487,9 +764,8 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
     var x0 = labelW + 8, x1 = width - valueW - 6;
     var height = top + cfg.rows.length * rowH + axisH;
     var x = makeScale(cfg.scale, x0, x1);
-    var svg = el("svg", { viewBox: "0 0 " + width + " " + height, width: width, height: height, role: "list", "aria-label": cfg.aria });
+    var svg = el("svg", { viewBox: "0 0 " + width + " " + height, width: width, height: height, role: "list", "aria-label": cfg.aria, "class": "fade-in" });
     var plotBottom = top + cfg.rows.length * rowH;
-
     cfg.scale.ticks.forEach(function (t) {
       var xx = x(t);
       el("line", { x1: xx, x2: xx, y1: top, y2: plotBottom, "class": "gridline" }, svg);
@@ -500,14 +776,14 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
       el("line", { x1: rx, x2: rx, y1: top - 4, y2: plotBottom, "class": "refline" }, svg);
       txt(svg, rx, top - 8, cfg.ref.label, "secondary", "middle");
     }
-
+    var ink = cssVar("--ink");
     cfg.rows.forEach(function (r, i) {
       var cy = top + i * rowH + rowH / 2;
       var g = el("g", { "class": "row", tabindex: 0, role: "listitem" }, svg);
       var hit = el("rect", { x: 0, y: cy - rowH / 2, width: width, height: rowH, rx: 6, "class": "row-hit" }, g);
       txt(g, 4, r.sub ? cy - 2 : cy + 4, r.label);
       if (r.sub) txt(g, 4, cy + 13, r.sub, "secondary");
-      var hasV = r.v !== null && r.v !== undefined;
+      var hasV = has(r.v), hasCI = has(r.lo) && has(r.hi);
       if (cfg.bars && hasV) {
         var bx0 = x(cfg.scale.min), bx1 = x(r.v), bh = 18, rad = Math.min(4, (bx1 - bx0) / 2);
         el("path", {
@@ -515,31 +791,19 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
              "V" + (cy + bh / 2 - rad) + "Q" + bx1 + "," + (cy + bh / 2) + " " + (bx1 - rad) + "," + (cy + bh / 2) + "H" + bx0 + "Z",
           fill: r.color
         }, g);
-        if (r.lo !== null && r.lo !== undefined) {
-          el("line", { x1: x(r.lo), x2: x(r.hi), y1: cy, y2: cy, stroke: cssVar("--ink"), "stroke-width": 1.5, "stroke-linecap": "round" }, g);
-          el("line", { x1: x(r.lo), x2: x(r.lo), y1: cy - 5, y2: cy + 5, stroke: cssVar("--ink"), "stroke-width": 1.5 }, g);
-          el("line", { x1: x(r.hi), x2: x(r.hi), y1: cy - 5, y2: cy + 5, stroke: cssVar("--ink"), "stroke-width": 1.5 }, g);
+        if (hasCI) {
+          el("line", { x1: x(r.lo), x2: x(r.hi), y1: cy, y2: cy, stroke: ink, "stroke-width": 1.5, "stroke-linecap": "round" }, g);
+          el("line", { x1: x(r.lo), x2: x(r.lo), y1: cy - 5, y2: cy + 5, stroke: ink, "stroke-width": 1.5 }, g);
+          el("line", { x1: x(r.hi), x2: x(r.hi), y1: cy - 5, y2: cy + 5, stroke: ink, "stroke-width": 1.5 }, g);
         }
       } else if (hasV) {
-        if (r.lo !== null && r.lo !== undefined) {
-          el("line", { x1: x(r.lo), x2: x(r.hi), y1: cy, y2: cy, stroke: r.color, "stroke-width": 2, "stroke-linecap": "round" }, g);
-        }
+        if (hasCI) el("line", { x1: x(r.lo), x2: x(r.hi), y1: cy, y2: cy, stroke: r.color, "stroke-width": 2, "stroke-linecap": "round" }, g);
         el("circle", { cx: x(r.v), cy: cy, r: 5, fill: r.color, "class": "ring" }, g);
       }
       txt(g, width - 4, cy + 4, hasV ? cfg.valueFmt(r.v) : "n/a", null, "end");
-
       var label = r.tipTitle || r.label;
       g.setAttribute("aria-label", label + ": " + r.tipLines.map(function (l) { return l[0] + " " + l[1]; }).join(", "));
-      function show(evt) {
-        var px, py;
-        if (evt && evt.clientX !== undefined && evt.type !== "focus") { px = evt.clientX; py = evt.clientY; }
-        else { var b = hit.getBoundingClientRect(); px = b.left + b.width * 0.55; py = b.top + b.height / 2; }
-        showTip({ title: label, color: r.color, lines: r.tipLines }, px, py);
-      }
-      g.addEventListener("pointermove", show);
-      g.addEventListener("focus", show);
-      g.addEventListener("pointerleave", hideTip);
-      g.addEventListener("blur", hideTip);
+      tipHandlers(g, { title: label, color: r.color, lines: r.tipLines }, hit);
     });
     container.appendChild(svg);
   }
@@ -551,30 +815,22 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
     var cols = opts.columns || t.columns;
     var idx = cols.map(function (c) { return t.columns.indexOf(c); });
     var table = document.createElement("table");
-    if (opts.caption) {
-      var cap = document.createElement("caption");
-      cap.textContent = opts.caption;
-      table.appendChild(cap);
-    }
     var thead = document.createElement("thead");
     var hr = document.createElement("tr");
     cols.forEach(function (c) {
-      var th = document.createElement("th");
+      var th = h("th", null, c);
       th.scope = "col";
-      th.textContent = c;
       hr.appendChild(th);
     });
     thead.appendChild(hr);
     table.appendChild(thead);
     var tb = document.createElement("tbody");
     t.rows.forEach(function (r) {
-      if (opts.filter && !opts.filter(r, t.columns)) return;
+      if (opts.filter && !opts.filter(r)) return;
       var tr = document.createElement("tr");
       idx.forEach(function (i) {
-        var td = document.createElement("td");
         var v = r[i];
-        if (typeof v === "number") td.className = "num";
-        td.textContent = v === null ? "" : String(v);
+        var td = h("td", typeof v === "number" ? "num" : null, v === null ? "" : String(v));
         tr.appendChild(td);
       });
       tb.appendChild(tr);
@@ -584,21 +840,21 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
   }
   function col(name, c) { return T[name].columns.indexOf(c); }
 
-  // "Show table" twin under each chart, filtered like the chart.
+  // "Show table" twin under each chart, for the current window and tier filter.
   function fillSlot(slot) {
-    var name = slot.getAttribute("data-table");
+    var name = W(slot.getAttribute("data-table"));
     var f = slot.getAttribute("data-filter");
     slot.textContent = "";
+    if (!name) return;
+    var hasRows = f ? T[name].rows.some(function (r) { return r.indexOf(f) >= 0; }) : true;
+    if (!hasRows) return;
     var d = document.createElement("details");
     d.className = "tableview";
-    var s = document.createElement("summary");
-    s.textContent = "Show table";
-    d.appendChild(s);
-    var wrap = document.createElement("div");
-    wrap.className = "tscroll";
+    d.appendChild(h("summary", null, "Show table"));
+    var wrap = h("div", "tscroll");
     var tierCol = col(name, "tier"), groupCol = col(name, "group");
     wrap.appendChild(tableEl(name, {
-      filter: function (r, cols) {
+      filter: function (r) {
         if (f && r.indexOf(f) === -1) return false;
         if (tierCol >= 0 && TIERS.indexOf(r[tierCol]) >= 0 && !selected[r[tierCol]]) return false;
         if (groupCol >= 0 && TIERS.indexOf(r[groupCol]) >= 0 && !selected[r[groupCol]]) return false;
@@ -607,135 +863,159 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
     }));
     d.appendChild(wrap);
     slot.appendChild(d);
-    var meta = document.createElement("div");
-    meta.className = "meta-line";
-    var sp = document.createElement("span");
+    var meta = h("div", "meta-line");
+    var sp = h("span");
     sp.appendChild(document.createTextNode("Table: "));
-    var a = document.createElement("a");
+    var a = h("a", null, name);
     a.href = "#table-" + name;
-    a.textContent = name;
     sp.appendChild(a);
     meta.appendChild(sp);
     slot.appendChild(meta);
   }
 
-  // ---------- charts ----------
-  function tierRowsFor(name, metric, valueKey, fmt, extraLines) {
+  // ---------- takeaways (checked against the tables for each window) ----------
+  var TAKEAWAYS = {
+    dec: {
+      gpf: "Smaller creators earn far more per follower.",
+      gpm: "Per view, Mid creators convert at least as well as smaller ones.",
+      live: "Most creators sell only through video; LIVE GMV comes from a few creators.",
+      post: "More posts go with more GMV in Nano and Micro; Mid's interval includes zero.",
+      postpv: "Across all creators, more posts go with less GMV per post.",
+      price: "Creators whose products average $100 or more have the highest median GMV.",
+      q5: "Higher-priced products go with higher GMV; commission rate shows no link."
+    },
+    oct: {
+      gpf: "October GMV per follower is far lower, but Nano still leads Micro and Mid; Micro and Mid cannot be told apart.",
+      gpm: "",
+      live: "Only 2 of the 25 October sellers had any LIVE GMV; Nano's share comes from 1 creator.",
+      post: "More posts go with more GMV overall; Micro's interval includes zero with only 8 creators.",
+      postpv: "No clear link across all creators in October; each tier rests on 5 to 12 creators.",
+      price: "Median GMV again rises with price band, but the $100+ band has only 1 creator.",
+      q5: "Same pattern as December: price goes with GMV; commission rate shows no link."
+    }
+  };
+  function renderTakeaways() {
+    document.querySelectorAll("[data-takeaway]").forEach(function (p) {
+      var s = TAKEAWAYS[win][p.getAttribute("data-takeaway")];
+      p.textContent = s || "";
+      p.hidden = !s;
+    });
+  }
+
+  // ---------- charts: tiers and drivers ----------
+  function tierRowsFor(name, metric, fmt) {
     return rows(name).filter(function (r) {
       return (!metric || r.metric === metric) && TIERS.indexOf(r.tier) >= 0 && selected[r.tier];
     }).map(function (r) {
-      var lines = [["median", fmt(r[valueKey])], ["90% interval", fmt(r.ci90_low) + " to " + fmt(r.ci90_high)]];
-      if (r.q25 !== undefined) lines.push(["25th to 75th percentile", fmt(r.q25) + " to " + fmt(r.q75)]);
+      var lines = [["median", fmt(r.median)], ["90% interval", interval(r.ci90_low, r.ci90_high, fmt)]];
+      if (has(r.q25)) lines.push(["25th to 75th percentile", fmt(r.q25) + " to " + fmt(r.q75)]);
       lines.push(["creators", String(r.n)]);
       return {
-        label: r.tier, sub: "n = " + r.n, v: r[valueKey], lo: r.ci90_low, hi: r.ci90_high,
+        label: r.tier, sub: "n = " + r.n, v: r.median, lo: r.ci90_low, hi: r.ci90_high,
         color: tierColor(r.tier), tipTitle: r.tier + " (" + TIER_RANGE[r.tier] + ")", tipLines: lines
       };
     });
   }
-  function rhoRows(group, y) {
-    var all = rows("q4_posting_spearman").filter(function (r) { return r.y === y; });
-    return all.filter(function (r) { return r.group === "All main tiers" || selected[r.group]; }).map(function (r) {
+  function rhoRows(y) {
+    return wrows("q4_posting_spearman").filter(function (r) {
+      return r.y === y && (r.group === "All main tiers" || selected[r.group]);
+    }).map(function (r) {
       var isAll = r.group === "All main tiers";
       return {
         label: isAll ? "All tiers" : r.group, sub: "n = " + r.n, v: r.spearman_rho, lo: r.ci90_low, hi: r.ci90_high,
         color: isAll ? cssVar("--neutral-mark") : tierColor(r.group),
-        tipLines: [["Spearman ρ", rho(r.spearman_rho)], ["90% interval", rho(r.ci90_low) + " to " + rho(r.ci90_high)], ["creators", String(r.n)]]
+        tipLines: [["Spearman ρ", rho(r.spearman_rho)], ["90% interval", interval(r.ci90_low, r.ci90_high, rho)], ["creators", String(r.n)]]
       };
     });
   }
-  var RHO_SCALE = { type: "linear", min: -1, max: 1, ticks: [-1, -0.5, 0, 0.5, 1], fmt: function (t) { return (t < 0 ? "\u2212" : "") + Math.abs(t); } };
+  var RHO_SCALE = { type: "linear", min: -1, max: 1, ticks: [-1, -0.5, 0, 0.5, 1], fmt: function (t) { return (t < 0 ? "−" : "") + Math.abs(t); } };
 
-  function renderTierSection() {
+  function renderTierCharts() {
     intervalChart(document.getElementById("chart-gpf"), {
-      rows: tierRowsFor("q2_efficiency_by_tier", "gmv_per_follower", "median", usd),
-      scale: { type: "log", min: 0.005, max: 5, ticks: [0.01, 0.1, 1], fmt: function (t) { return "$" + t; } },
-      valueFmt: usd, aria: "Median 28-day GMV per follower by tier"
+      rows: tierRowsFor(W("q2_efficiency_by_tier"), "gmv_per_follower", usd),
+      scale: { type: "log", min: 0.0001, max: 5, ticks: [0.001, 0.01, 0.1, 1], fmt: function (t) { return "$" + t; } },
+      valueFmt: usd, aria: "Median GMV per follower by tier"
     });
-    intervalChart(document.getElementById("chart-gpm"), {
-      rows: tierRowsFor("q2_efficiency_by_tier", "gpm", "median", usd),
+    var gpmRows = tierRowsFor(W("q2_efficiency_by_tier"), "gpm", usd);
+    if (win === "oct") emptyBox(document.getElementById("chart-gpm"), "Not available for October: the October view counts cover all of a creator's videos, so GPM cannot be compared.");
+    else intervalChart(document.getElementById("chart-gpm"), {
+      rows: gpmRows,
       scale: { type: "linear", min: 0, max: 250, ticks: [0, 100, 200], fmt: function (t) { return "$" + t; } },
       valueFmt: usd, aria: "Median GMV per 1,000 views by tier"
     });
     intervalChart(document.getElementById("chart-live"), {
-      rows: rows("q3_live_share_by_tier").filter(function (r) { return selected[r.tier]; }).map(function (r) {
-        var lines = [["pooled LIVE share", pct(r.pooled_live_gmv_share)], ["90% interval", pct(r.ci90_low) + " to " + pct(r.ci90_high)]];
-        lines.push(["without top LIVE seller", r.pooled_share_excl_top_live_seller === null ? "n/a" : pct(r.pooled_share_excl_top_live_seller)]);
+      rows: wrows("q3_live_share_by_tier").filter(function (r) { return selected[r.tier]; }).map(function (r) {
+        var lines = [["pooled LIVE share", pct(r.pooled_live_gmv_share)], ["90% interval", interval(r.ci90_low, r.ci90_high, pct)]];
+        if (r.pooled_share_excl_top_live_seller !== undefined) {
+          lines.push(["without top LIVE seller", has(r.pooled_share_excl_top_live_seller) ? pct(r.pooled_share_excl_top_live_seller) : "n/a"]);
+        }
         lines.push(["creators with any LIVE GMV", r.n_with_any_live_gmv + " of " + r.n]);
         return {
           label: r.tier, sub: r.n_with_any_live_gmv + " of " + r.n + " sell on LIVE", v: r.pooled_live_gmv_share, lo: r.ci90_low, hi: r.ci90_high,
           color: tierColor(r.tier), tipTitle: r.tier + " (" + TIER_RANGE[r.tier] + ")", tipLines: lines
         };
       }),
-      scale: { type: "linear", min: 0, max: 0.6, ticks: [0, 0.2, 0.4, 0.6], fmt: pct },
-      valueFmt: pct, aria: "LIVE share of GMV by tier"
+      scale: { type: "linear", min: 0, max: 0.7, ticks: [0, 0.2, 0.4, 0.6], fmt: pct },
+      valueFmt: pct, labelW: 170, aria: "LIVE share of GMV by tier"
     });
     intervalChart(document.getElementById("chart-post-gmv"), {
-      rows: rhoRows("all", "gmv_30d_usd"), scale: RHO_SCALE, ref: { v: 0, label: "No link" },
-      valueFmt: rho, aria: "Spearman correlation of videos posted with total GMV"
+      rows: rhoRows("gmv_30d_usd"), scale: RHO_SCALE, ref: { v: 0, label: "No link" },
+      valueFmt: rho, aria: "Spearman correlation of videos posted with GMV"
     });
     intervalChart(document.getElementById("chart-post-pv"), {
-      rows: rhoRows("all", "gmv_per_video"), scale: RHO_SCALE, ref: { v: 0, label: "No link" },
+      rows: rhoRows("gmv_per_video"), scale: RHO_SCALE, ref: { v: 0, label: "No link" },
       valueFmt: rho, aria: "Spearman correlation of videos posted with GMV per video"
     });
 
+    // Ratio table
     var rt = document.getElementById("ratio-table");
     rt.textContent = "";
-    var ratioTable = document.createElement("table");
+    var name = W("q2_tier_ratios");
+    var table = document.createElement("table");
     var head = document.createElement("tr");
-    ["Metric", "Comparison", "Ratio of medians", "90% interval", "Tiers told apart?"].forEach(function (h) {
-      var th = document.createElement("th"); th.scope = "col"; th.textContent = h; head.appendChild(th);
+    ["Metric", "Comparison", "Ratio of medians", "90% interval", "Told apart?"].forEach(function (s) {
+      var th = h("th", s === "Ratio of medians" || s === "90% interval" ? "num" : null, s); th.scope = "col"; head.appendChild(th);
     });
-    var thead = document.createElement("thead"); thead.appendChild(head); ratioTable.appendChild(thead);
+    var thead = document.createElement("thead"); thead.appendChild(head); table.appendChild(thead);
     var tb = document.createElement("tbody");
     var shown = 0;
-    rows("q2_tier_ratios").forEach(function (r) {
+    rows(name).forEach(function (r) {
       var pair = r.comparison.split(" / ");
       if (!selected[pair[0]] || !selected[pair[1]]) return;
       shown++;
       var tr = document.createElement("tr");
       [r.metric === "gpm" ? "GPM" : "GMV per follower", r.comparison, ratio(r.ratio_of_medians),
-       ratio(r.ci90_low) + " to " + ratio(r.ci90_high), r.interval_excludes_1 ? "Yes" : "No"].forEach(function (v, i) {
-        var td = document.createElement("td"); td.textContent = v; if (i === 2 || i === 3) td.className = "num"; tr.appendChild(td);
+       interval(r.ci90_low, r.ci90_high, ratio), r.interval_excludes_1 ? "Yes" : "No"].forEach(function (v, i) {
+        var td = h("td", i === 2 || i === 3 ? "num" : (i === 4 && v === "Yes" ? "yes" : null), v);
+        tr.appendChild(td);
       });
       tb.appendChild(tr);
     });
-    ratioTable.appendChild(tb);
-    if (shown) rt.appendChild(ratioTable);
-    else { var e = document.createElement("div"); e.className = "empty"; e.textContent = "Select at least two tiers to compare."; rt.appendChild(e); }
+    table.appendChild(tb);
+    if (shown) rt.appendChild(table);
+    else emptyBox(rt, "Select at least two tiers to compare.");
+    var src = document.getElementById("ratio-source");
+    src.textContent = "Table: ";
+    var a = h("a", null, name); a.href = "#table-" + name; src.appendChild(a);
+    if (win === "oct") src.appendChild(document.createTextNode(". October has GMV per follower only."));
 
     var tt = document.getElementById("type-tier-table");
     tt.textContent = "";
     tt.appendChild(tableEl("q7_type_by_tier", { columns: ["content_type"].concat(TIERS.filter(function (t) { return selected[t]; })) }));
-
-    document.querySelectorAll(".slot").forEach(fillSlot);
   }
 
-  function renderAllSection() {
+  function renderPooledCharts() {
     var violet = cssVar("--all-creators");
-    intervalChart(document.getElementById("chart-conc"), {
-      bars: true,
-      rows: rows("q1_concentration").map(function (r) {
-        return {
-          label: "Top " + r.top_pct_of_creators + "%", sub: r.n_creators + " of " + r.of_total_n + " creators",
-          v: r.gmv_share, lo: r.ci90_low, hi: r.ci90_high, color: violet,
-          tipLines: [["share of GMV", pct(r.gmv_share)], ["90% interval", pct(r.ci90_low) + " to " + pct(r.ci90_high)],
-                     ["also top by followers", r.n_also_top_by_followers + " of " + r.n_creators]]
-        };
-      }),
-      scale: { type: "linear", min: 0, max: 1, ticks: [0, 0.25, 0.5, 0.75, 1], fmt: pct },
-      valueFmt: pct, aria: "Share of GMV earned by the top creators"
-    });
     intervalChart(document.getElementById("chart-price"), {
-      rows: rows("q5_gmv_by_price_band").map(function (r) {
+      rows: wrows("q5_gmv_by_price_band").map(function (r) {
         return {
           label: r.price_band, sub: "n = " + r.n, v: r.median, lo: r.ci90_low, hi: r.ci90_high, color: violet,
           tipTitle: "Average product price " + r.price_band,
-          tipLines: [["median GMV", usd(r.median)], ["90% interval", usd(r.ci90_low) + " to " + usd(r.ci90_high)],
+          tipLines: [["median GMV", usd(r.median)], ["90% interval", interval(r.ci90_low, r.ci90_high, usd)],
                      ["25th to 75th percentile", usd(r.q25) + " to " + usd(r.q75)], ["creators", String(r.n)]]
         };
       }),
-      scale: { type: "linear", min: 0, max: 30000, ticks: [0, 10000, 20000, 30000], fmt: usdShort },
+      scale: { type: "log", min: 10, max: 100000, ticks: [10, 100, 1000, 10000, 100000], fmt: usdShort },
       valueFmt: usd, aria: "Median GMV by average product price band"
     });
     var Q5_NAMES = {
@@ -744,11 +1024,11 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
       "avg_commission_rate|gmv_per_follower": "Commission vs GMV per follower"
     };
     intervalChart(document.getElementById("chart-q5rho"), {
-      rows: rows("q5_spearman").map(function (r) {
+      rows: wrows("q5_spearman").map(function (r) {
         return {
           label: Q5_NAMES[r.x + "|" + r.y] || (r.x + " vs " + r.y), sub: "n = " + r.n,
           v: r.spearman_rho, lo: r.ci90_low, hi: r.ci90_high, color: violet,
-          tipLines: [["Spearman ρ", rho(r.spearman_rho)], ["90% interval", rho(r.ci90_low) + " to " + rho(r.ci90_high)], ["creators", String(r.n)]]
+          tipLines: [["Spearman ρ", rho(r.spearman_rho)], ["90% interval", interval(r.ci90_low, r.ci90_high, rho)], ["creators", String(r.n)]]
         };
       }),
       scale: RHO_SCALE, ref: { v: 0, label: "No link" }, valueFmt: rho, labelW: 200, aria: "Spearman correlations of price and commission with GMV"
@@ -760,7 +1040,7 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
           label: TYPE_NAMES[r.content_type] || r.content_type, sub: r.n_videos + " videos, " + r.n_creators + " creators",
           v: r.gmv_per_1k_views_median, lo: r.gmv_per_1k_views_ci90_low, hi: r.gmv_per_1k_views_ci90_high, color: violet,
           tipLines: [["median per 1,000 views", usd(r.gmv_per_1k_views_median)],
-                     ["90% interval", usd(r.gmv_per_1k_views_ci90_low) + " to " + usd(r.gmv_per_1k_views_ci90_high)],
+                     ["90% interval", interval(r.gmv_per_1k_views_ci90_low, r.gmv_per_1k_views_ci90_high, usd)],
                      ["high-confidence labels only", usd(r.gmv_per_1k_views_median_high_conf_only)],
                      ["videos (low-confidence)", r.n_videos + " (" + r.n_low_confidence + ")"]]
         };
@@ -770,38 +1050,505 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
     });
     var few = typeRows.filter(function (r) { return !r.enough_to_compare; });
     if (few.length) {
-      var note = document.createElement("p");
-      note.className = "sub";
-      note.textContent = "Too few videos to compare: " + few.map(function (r) {
+      document.getElementById("chart-type").appendChild(h("p", "sub", "Too few videos to compare: " + few.map(function (r) {
         return (TYPE_NAMES[r.content_type] || r.content_type) + " (" + r.n_videos + ")";
-      }).join(", ") + ".";
-      document.getElementById("chart-type").appendChild(note);
+      }).join(", ") + "."));
     }
-
-    var ot = document.getElementById("oct-table");
-    ot.textContent = "";
-    ot.appendChild(tableEl("oct_pool_comparison", {
-      columns: ["group", "gmv_window", "n", "top20pct_gmv_share", "median_gmv_per_follower_Nano", "median_gmv_per_follower_Micro", "median_gmv_per_follower_Mid", "nano_to_micro_ratio"]
-    }));
-    var lt = document.getElementById("loo-table");
-    lt.textContent = "";
-    lt.appendChild(tableEl("robustness_leave_one_out"));
   }
 
+  // ---------- concentration explorer ----------
+  var conc = { k: null, n: 0, refs: null };
+  function concQuick() {
+    return wrows("q1_concentration").map(function (r) { return { k: r.n_creators, p: r.top_pct_of_creators, row: r }; });
+  }
+  function renderConcentration() {
+    var box = document.getElementById("conc-chart");
+    box.textContent = "";
+    var curve = wrows("q1_concentration_curve");
+    var n = curve.length;
+    conc.n = n;
+    if (!n) { emptyBox(box, "No curve for this window."); return; }
+    if (conc.k === null) conc.k = (first(concQuick(), function (q) { return q.p === 20; }) || { k: 1 }).k;
+    conc.k = Math.min(Math.max(conc.k, 1), n);
+    var width = Math.max(300, box.clientWidth || 640);
+    var height = Math.round(Math.min(380, Math.max(250, width * 0.52)));
+    var m = { l: 46, r: 14, t: 12, b: 42 };
+    var pw = width - m.l - m.r, ph = height - m.t - m.b;
+    function X(f) { return m.l + f * pw; }
+    function Y(f) { return m.t + (1 - f) * ph; }
+    var violet = cssVar("--all-creators");
+    var svg = el("svg", { viewBox: "0 0 " + width + " " + height, width: width, height: height, "class": "fade-in", "aria-label": "Cumulative share of GMV by creators ranked from the top" });
+    [0, 0.25, 0.5, 0.75, 1].forEach(function (t) {
+      el("line", { x1: m.l, x2: m.l + pw, y1: Y(t), y2: Y(t), "class": "gridline" }, svg);
+      txt(svg, m.l - 8, Y(t) + 4, Math.round(t * 100) + "%", "tick", "end");
+      el("line", { x1: X(t), x2: X(t), y1: m.t + ph, y2: m.t + ph + 4, "class": "axisline" }, svg);
+      txt(svg, X(t), m.t + ph + 18, Math.round(t * 100) + "%", "tick", "middle");
+    });
+    txt(svg, m.l + pw / 2, height - 4, "Share of creators, ranked by GMV (largest first)", "secondary", "middle");
+    el("line", { x1: X(0), y1: Y(0), x2: X(1), y2: Y(1), "class": "refline" }, svg);
+    txt(svg, X(0.62), Y(0.62) + 18, "Even split", "secondary", "start");
+    var pts = [[X(0), Y(0)]].concat(curve.map(function (r) { return [X(r.rank / n), Y(r.cum_gmv_share)]; }));
+    var line = "M" + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join("L");
+    el("path", { d: line + "L" + X(1) + "," + Y(0) + "Z", fill: cssVar("--all-fill") }, svg);
+    el("path", { d: line, fill: "none", stroke: violet, "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+    var ink2 = cssVar("--ink-2");
+    concQuick().forEach(function (q) {
+      var r = q.row;
+      if (!has(r.ci90_low)) return;
+      var xx = X(q.k / n);
+      el("line", { x1: xx, x2: xx, y1: Y(r.ci90_low), y2: Y(r.ci90_high), stroke: ink2, "stroke-width": 1.5 }, svg);
+      el("line", { x1: xx - 4, x2: xx + 4, y1: Y(r.ci90_low), y2: Y(r.ci90_low), stroke: ink2, "stroke-width": 1.5 }, svg);
+      el("line", { x1: xx - 4, x2: xx + 4, y1: Y(r.ci90_high), y2: Y(r.ci90_high), stroke: ink2, "stroke-width": 1.5 }, svg);
+    });
+    var gx = el("line", { "class": "refline", "stroke-dasharray": "3 3" }, svg);
+    var gy = el("line", { "class": "refline", "stroke-dasharray": "3 3" }, svg);
+    var overlay = el("rect", { x: m.l, y: m.t, width: pw, height: ph, "class": "overlay" }, svg);
+    var handle = el("g", { "class": "handle", tabindex: 0, role: "slider", "aria-label": "Number of top creators counted",
+      "aria-valuemin": 1, "aria-valuemax": n }, svg);
+    el("circle", { r: 16, fill: "transparent" }, handle);
+    el("circle", { r: 7, fill: violet, "class": "ring knob" }, handle);
+    box.appendChild(svg);
+    conc.refs = { curve: curve, X: X, Y: Y, gx: gx, gy: gy, handle: handle, m: m, ph: ph };
+
+    var dragging = false;
+    function fromEvent(evt) {
+      var p = svgPoint(svg, width, evt);
+      setConcK(Math.round((p.x - m.l) / pw * n));
+    }
+    function start(evt) { dragging = true; overlay.setPointerCapture && overlay.setPointerCapture(evt.pointerId); fromEvent(evt); evt.preventDefault(); }
+    overlay.addEventListener("pointerdown", start);
+    handle.addEventListener("pointerdown", function (evt) {
+      dragging = true; handle.setPointerCapture && handle.setPointerCapture(evt.pointerId); evt.preventDefault();
+    });
+    [overlay, handle].forEach(function (node) {
+      node.addEventListener("pointermove", function (evt) { if (dragging) fromEvent(evt); });
+      node.addEventListener("pointerup", function () { dragging = false; });
+      node.addEventListener("pointercancel", function () { dragging = false; });
+    });
+    handle.addEventListener("keydown", function (evt) {
+      var step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 7, PageDown: -7 }[evt.key];
+      if (evt.key === "Home") setConcK(1);
+      else if (evt.key === "End") setConcK(n);
+      else if (step) setConcK(conc.k + step);
+      else return;
+      evt.preventDefault();
+    });
+
+    var quick = document.getElementById("conc-quick");
+    quick.textContent = "";
+    concQuick().forEach(function (q) {
+      var b = h("button", null, "Top " + q.p + "%");
+      b.type = "button";
+      b.addEventListener("click", function () { setConcK(q.k); });
+      quick.appendChild(b);
+    });
+    updateConc();
+
+    var q20 = first(wrows("q1_concentration"), function (r) { return r.top_pct_of_creators === 20; });
+    var take = "The top 20% (" + q20.n_creators + " creators) earned " + pct(q20.gmv_share) + " of GMV; only " +
+      q20.n_also_top_by_followers + " of them are also among the " + q20.n_creators + " creators with the most followers.";
+    if (win === "oct") {
+      var s = first(rows("oct_sellers_by_tier"), function (r) { return r.tier === "All main tiers"; });
+      take = "Only " + s.n_with_oct_gmv + " of " + s.n + " creators sold anything in October, so GMV is even more concentrated. " + take;
+    }
+    document.getElementById("conc-takeaway").textContent = take;
+  }
+  function setConcK(k) {
+    conc.k = Math.min(Math.max(k, 1), conc.n);
+    updateConc();
+  }
+  function updateConc() {
+    var R = conc.refs;
+    if (!R) return;
+    var n = conc.n, k = conc.k;
+    var r = R.curve[k - 1];
+    var cx = R.X(k / n), cy = R.Y(r.cum_gmv_share);
+    R.handle.setAttribute("transform", "translate(" + cx + "," + cy + ")");
+    R.gx.setAttribute("x1", cx); R.gx.setAttribute("x2", cx); R.gx.setAttribute("y1", cy); R.gx.setAttribute("y2", R.m.t + R.ph);
+    R.gy.setAttribute("x1", R.m.l); R.gy.setAttribute("x2", cx); R.gy.setAttribute("y1", cy); R.gy.setAttribute("y2", cy);
+    var share = pct(r.cum_gmv_share), creatorPct = pct(k / n);
+    document.getElementById("conc-share").textContent = share;
+    var who = document.getElementById("conc-who");
+    who.textContent = "";
+    who.appendChild(document.createTextNode("came from the top "));
+    who.appendChild(h("strong", null, k + (k === 1 ? " creator" : " creators")));
+    who.appendChild(document.createTextNode(" (" + creatorPct + " of " + n + ")."));
+    var q = first(concQuick(), function (x) { return x.k === k; });
+    document.getElementById("conc-ci").textContent = q && has(q.row.ci90_low)
+      ? "90% interval: " + pct(q.row.ci90_low) + " to " + pct(q.row.ci90_high) + "."
+      : "Intervals were computed for the top 10%, 20% and 50% only.";
+    document.getElementById("conc-rest").textContent = k < n
+      ? "The other " + (n - k) + " creators earned " + pct(Math.max(0, 1 - r.cum_gmv_share)) + "."
+      : "That is every creator in the sample.";
+    R.handle.setAttribute("aria-valuenow", k);
+    R.handle.setAttribute("aria-valuetext", "Top " + k + " creators (" + creatorPct + ") earned " + share + " of GMV");
+  }
+
+  // ---------- creator benchmark ----------
+  var bench = { f: 25000, g: 5000, refs: null };
+  var F_RANGE = [3, 6], G_RANGE = [0, 6];  // log10 bounds of the sliders: 1K-1M followers, $1-$1M
+  var GPF_SCALE = { type: "log", min: 0.001, max: 30, ticks: [0.001, 0.01, 0.1, 1, 10], fmt: function (t) { return "$" + t; } };
+  function tierOf(f) {
+    if (f >= 1000 && f < 10000) return "Nano";
+    if (f >= 10000 && f < 100000) return "Micro";
+    if (f >= 100000 && f < 1000000) return "Mid";
+    return null;
+  }
+  function toSlider(v, b) { return Math.round((Math.log10(Math.max(v, Math.pow(10, b[0]))) - b[0]) / (b[1] - b[0]) * 1000); }
+  function fromSlider(s, b) { return Math.pow(10, b[0] + s / 1000 * (b[1] - b[0])); }
+  function niceRound(v) {
+    if (v < 100) return Math.round(v);
+    var p = Math.pow(10, Math.floor(Math.log10(v)) - 1);
+    return Math.round(v / p) * p;
+  }
+  function benchStats() {
+    var out = {};
+    rows("q2_efficiency_by_tier").forEach(function (r) { if (r.metric === "gmv_per_follower") out[r.tier] = r; });
+    return out;
+  }
+  function renderBenchmark() {
+    var box = document.getElementById("bench-chart");
+    box.textContent = "";
+    var stats = benchStats();
+    var width = Math.max(300, box.clientWidth || 640);
+    var labelW = 92, rowH = 46, top = 30, axisH = 30;
+    var x0 = labelW + 8, x1 = width - 12;
+    var height = top + TIERS.length * rowH + axisH;
+    var x = makeScale(GPF_SCALE, x0, x1);
+    var svg = el("svg", { viewBox: "0 0 " + width + " " + height, width: width, height: height, "aria-label": "Tier ranges of GMV per follower with this creator's value" });
+    var bottom = top + TIERS.length * rowH;
+    GPF_SCALE.ticks.forEach(function (t) {
+      el("line", { x1: x(t), x2: x(t), y1: top - 6, y2: bottom, "class": "gridline" }, svg);
+      txt(svg, x(t), bottom + 17, GPF_SCALE.fmt(t), "tick", "middle");
+    });
+    txt(svg, (x0 + x1) / 2, height - 1, "GMV per follower (log scale)", "secondary", "middle");
+    var rowGroups = {};
+    TIERS.forEach(function (t, i) {
+      var s = stats[t];
+      var cy = top + i * rowH + rowH / 2;
+      var g = el("g", { "class": "row", tabindex: 0 }, svg);
+      var hit = el("rect", { x: 0, y: cy - rowH / 2, width: labelW, height: rowH, fill: "transparent" }, g);
+      txt(g, 4, cy - 2, t);
+      txt(g, 4, cy + 13, TIER_SHORT[t], "secondary");
+      var c = tierColor(t);
+      var band = el("rect", { x: x(s.q25), y: cy - 9, width: Math.max(2, x(s.q75) - x(s.q25)), height: 18, rx: 4, fill: c, "fill-opacity": 0.22, stroke: c, "stroke-width": 1 }, g);
+      el("line", { x1: x(s.median), x2: x(s.median), y1: cy - 12, y2: cy + 12, stroke: c, "stroke-width": 3, "stroke-linecap": "round" }, g);
+      var lines = [["median", usd(s.median)], ["middle half", usd(s.q25) + " to " + usd(s.q75)], ["creators", String(s.n)]];
+      g.setAttribute("aria-label", t + " GMV per follower: " + lines.map(function (l) { return l[0] + " " + l[1]; }).join(", "));
+      tipHandlers(g, { title: t + " (" + TIER_RANGE[t] + ")", color: c, lines: lines }, hit);
+      band.addEventListener("pointermove", function (evt) { if (!benchDragging) showTip({ title: t + " (" + TIER_RANGE[t] + ")", color: c, lines: lines }, evt.clientX, evt.clientY); });
+      band.addEventListener("pointerleave", hideTip);
+      rowGroups[t] = g;
+    });
+    var vline = el("line", { y1: top - 10, y2: bottom, stroke: cssVar("--ink"), "stroke-width": 1.5, "stroke-dasharray": "4 3" }, svg);
+    var vlabel = txt(svg, 0, top - 14, "", null, "middle");
+    vlabel.setAttribute("font-weight", "600");
+    var overlay = el("rect", { x: x0, y: top - 6, width: x1 - x0, height: bottom - top + 6, "class": "overlay" }, svg);
+    var handle = el("g", { "class": "handle", tabindex: 0, role: "slider", "aria-label": "GMV per follower for this creator" }, svg);
+    el("circle", { r: 16, fill: "transparent" }, handle);
+    el("circle", { r: 8, fill: cssVar("--ink"), "class": "ring knob" }, handle);
+    box.appendChild(svg);
+    bench.refs = { x: x, svg: svg, width: width, vline: vline, vlabel: vlabel, handle: handle, rowGroups: rowGroups, top: top, rowH: rowH };
+
+    var benchDragging = false;
+    function fromEvent(evt) {
+      var p = svgPoint(svg, width, evt);
+      var v = x.invert(Math.min(Math.max(p.x, x0), x1));
+      setBench(bench.f, niceRound(v * bench.f), "chart");
+    }
+    function start(node, evt) { benchDragging = true; hideTip(); node.setPointerCapture && node.setPointerCapture(evt.pointerId); evt.preventDefault(); }
+    overlay.addEventListener("pointerdown", function (evt) { start(overlay, evt); fromEvent(evt); });
+    handle.addEventListener("pointerdown", function (evt) { start(handle, evt); });
+    [overlay, handle].forEach(function (node) {
+      node.addEventListener("pointermove", function (evt) { if (benchDragging) fromEvent(evt); });
+      node.addEventListener("pointerup", function () { benchDragging = false; });
+      node.addEventListener("pointercancel", function () { benchDragging = false; });
+    });
+    handle.addEventListener("keydown", function (evt) {
+      var mult = { ArrowRight: 1.1, ArrowUp: 1.1, ArrowLeft: 1 / 1.1, ArrowDown: 1 / 1.1, PageUp: 2, PageDown: 0.5 }[evt.key];
+      if (!mult) return;
+      evt.preventDefault();
+      setBench(bench.f, Math.max(1, niceRound(bench.g * mult)), "chart");
+    });
+    updateBench();
+  }
+  function setBench(f, g, source) {
+    bench.f = Math.max(1, Math.round(f));
+    bench.g = Math.max(0, Math.round(g));
+    if (source !== "f") document.getElementById("bench-f").value = bench.f;
+    if (source !== "g") document.getElementById("bench-g").value = bench.g;
+    if (source !== "f-range") document.getElementById("bench-f-range").value = toSlider(bench.f, F_RANGE);
+    if (source !== "g-range") document.getElementById("bench-g-range").value = toSlider(Math.max(bench.g, 1), G_RANGE);
+    updateBench();
+  }
+  function updateBench() {
+    var R = bench.refs;
+    if (!R) return;
+    var stats = benchStats();
+    var gpf = bench.f > 0 ? bench.g / bench.f : 0;
+    var tier = tierOf(bench.f);
+    var xx = R.x(Math.max(gpf, GPF_SCALE.min));
+    var rowIndex = tier ? TIERS.indexOf(tier) : -1;
+    var cy = rowIndex >= 0 ? R.top + rowIndex * R.rowH + R.rowH / 2 : R.top - 2;
+    R.vline.setAttribute("x1", xx); R.vline.setAttribute("x2", xx);
+    R.handle.setAttribute("transform", "translate(" + xx + "," + cy + ")");
+    R.vlabel.setAttribute("x", Math.min(Math.max(xx, 60), R.width - 60));
+    R.vlabel.textContent = "This creator: " + usd(gpf);
+    TIERS.forEach(function (t) { R.rowGroups[t].setAttribute("opacity", !tier || t === tier ? 1 : 0.35); });
+    R.handle.setAttribute("aria-valuenow", gpf.toFixed(4));
+    R.handle.setAttribute("aria-valuetext", usd(gpf) + " per follower");
+
+    document.getElementById("bench-gpf").textContent = usd(gpf) || "$0";
+    var tierP = document.getElementById("bench-tier");
+    var posP = document.getElementById("bench-pos");
+    var rangeP = document.getElementById("bench-range");
+    if (!tier) {
+      tierP.textContent = "Outside the tiers in this study (1K to 1M followers), so there is no tier to compare with.";
+      posP.textContent = "";
+      rangeP.textContent = "";
+      return;
+    }
+    var s = stats[tier];
+    tierP.textContent = "";
+    tierP.appendChild(document.createTextNode("Tier: "));
+    tierP.appendChild(h("strong", null, tier));
+    tierP.appendChild(document.createTextNode(" (" + TIER_RANGE[tier] + ", " + s.n + " creators in the sample)."));
+    var where;
+    if (gpf < s.q25) where = "Bottom quarter: below the 25th percentile (" + usd(s.q25) + ").";
+    else if (gpf < s.median) where = "Lower-middle quarter: between the 25th percentile and the median (" + usd(s.median) + ").";
+    else if (gpf < s.q75) where = "Upper-middle quarter: between the median (" + usd(s.median) + ") and the 75th percentile (" + usd(s.q75) + ").";
+    else where = "Top quarter: at or above the 75th percentile (" + usd(s.q75) + ").";
+    posP.textContent = where;
+    rangeP.textContent = "With " + intComma(bench.f) + " followers, the middle half of " + tier + " creators corresponds to 28-day GMV of " +
+      usd(s.q25 * bench.f) + " to " + usd(s.q75 * bench.f) + " (median " + usd(s.median * bench.f) + ").";
+  }
+  function initBenchInputs() {
+    var fIn = document.getElementById("bench-f"), gIn = document.getElementById("bench-g");
+    var fR = document.getElementById("bench-f-range"), gR = document.getElementById("bench-g-range");
+    fIn.addEventListener("input", function () { var v = parseFloat(fIn.value); if (v > 0) setBench(v, bench.g, "f"); });
+    gIn.addEventListener("input", function () { var v = parseFloat(gIn.value); if (v >= 0) setBench(bench.f, v, "g"); });
+    fR.addEventListener("input", function () { setBench(niceRound(fromSlider(+fR.value, F_RANGE)), bench.g, "f-range"); });
+    gR.addEventListener("input", function () { setBench(bench.f, niceRound(fromSlider(+gR.value, G_RANGE)), "g-range"); });
+    setBench(bench.f, bench.g, null);
+  }
+
+  // ---------- leave-one-out stress test ----------
+  var loo = { stop: 1, items: [] };
+  function looLabel(result) {
+    var m;
+    if (/^Q1 top 20%/.test(result)) return { label: "Top 20% share of GMV", fmt: pct, kind: "pct" };
+    if ((m = /^Q2 median GPM: (\w+)/.exec(result))) return { label: "Median GPM", tier: m[1], fmt: usd, kind: "usd" };
+    if ((m = /^Q2 median GMV per follower: (\w+)/.exec(result))) return { label: "Median GMV per follower", tier: m[1], fmt: usd, kind: "usd" };
+    if ((m = /^Q3 LIVE share of GMV: (\w+)/.exec(result))) return { label: "LIVE share of GMV", tier: m[1], fmt: pct, kind: "pct" };
+    var names = {
+      "videos_30d vs gmv_30d_usd": "Videos posted vs GMV (ρ)",
+      "videos_30d vs gmv_per_video": "Videos posted vs GMV per video (ρ)",
+      "avg_product_price_usd vs gmv_30d_usd": "Product price vs GMV (ρ)",
+      "avg_commission_rate vs gmv_30d_usd": "Commission rate vs GMV (ρ)",
+      "avg_commission_rate vs gmv_per_follower": "Commission rate vs GMV per follower (ρ)"
+    };
+    if ((m = /^Q[45] Spearman (.+)$/.exec(result))) return { label: names[m[1]] || m[1], fmt: rho, kind: "rho" };
+    return { label: result, fmt: function (v) { return String(v); }, kind: "num" };
+  }
+  function looChange(info, d) {
+    if (Math.abs(d) < 1e-9) return "no change";
+    var sign = d < 0 ? "−" : "+";
+    if (info.kind === "pct") return sign + (Math.abs(d) * 100).toFixed(1) + " pts";
+    if (info.kind === "usd") return sign + usd(Math.abs(d));
+    return sign + Math.abs(d).toFixed(2);
+  }
+  function renderLoo() {
+    var list = document.getElementById("loo-list");
+    list.textContent = "";
+    ["Result", "Range when one creator is dropped", "Value", "Change"].forEach(function (s, i) {
+      var c = h("div", "h" + (i >= 2 ? " c r" : "") + (i === 3 ? " chg" : ""), s);
+      c.style.borderBottom = "1px solid var(--grid)";
+      list.appendChild(c);
+    });
+    loo.items = [];
+    rows("robustness_leave_one_out").forEach(function (r) {
+      var info = looLabel(r.result);
+      if (info.tier && !selected[info.tier]) return;
+      var color = info.tier ? tierColor(info.tier) : cssVar("--neutral-mark");
+      var name = h("div", "c");
+      if (info.tier) {
+        var sw = h("span", "swatch"); sw.style.background = color; sw.style.marginRight = "7px";
+        name.appendChild(sw);
+      }
+      name.appendChild(document.createTextNode(info.label + (info.tier ? ", " + info.tier : "")));
+      var track = h("div", "c");
+      var val = h("div", "c r");
+      var chg = h("div", "c r chg");
+      list.appendChild(name); list.appendChild(track); list.appendChild(val); list.appendChild(chg);
+      var lo = Math.min(r.min_dropping_one, r.full_sample), hi = Math.max(r.max_dropping_one, r.full_sample);
+      var span = hi - lo, pad = Math.max(span * 0.6, Math.abs(r.full_sample) * 0.05, 0.005);
+      var d0 = lo - pad, d1 = hi + pad;
+      var tw = Math.max(80, track.clientWidth || 200);
+      var svg = el("svg", { viewBox: "0 0 " + tw + " 22", width: tw, height: 22, "aria-hidden": "true" });
+      var sx = function (v) { return 6 + (v - d0) / (d1 - d0) * (tw - 12); };
+      el("line", { x1: 0, x2: tw, y1: 11, y2: 11, "class": "gridline" }, svg);
+      el("rect", { x: sx(r.min_dropping_one), y: 6, width: Math.max(2, sx(r.max_dropping_one) - sx(r.min_dropping_one)), height: 10, rx: 3, fill: color, "fill-opacity": 0.25 }, svg);
+      el("line", { x1: sx(r.full_sample), x2: sx(r.full_sample), y1: 3, y2: 19, stroke: cssVar("--ink-2"), "stroke-width": 2 }, svg);
+      var dot = el("g", { "class": "loo-dot" }, svg);
+      el("circle", { cx: 0, cy: 11, r: 5.5, fill: color, "class": "ring" }, dot);
+      track.appendChild(svg);
+      loo.items.push({ r: r, info: info, dot: dot, sx: sx, val: val, chg: chg });
+    });
+    updateLoo();
+  }
+  function updateLoo() {
+    var labels = ["Lowest result when one creator is dropped", "Full sample (all 70 creators)", "Highest result when one creator is dropped"];
+    document.getElementById("loo-state").textContent = labels[loo.stop];
+    document.getElementById("loo-range").setAttribute("aria-valuetext", labels[loo.stop]);
+    loo.items.forEach(function (it) {
+      var v = [it.r.min_dropping_one, it.r.full_sample, it.r.max_dropping_one][loo.stop];
+      it.dot.style.transform = "translate(" + it.sx(v).toFixed(1) + "px,0)";
+      it.val.textContent = it.info.fmt(v);
+      it.chg.textContent = loo.stop === 1 ? "" : looChange(it.info, v - it.r.full_sample);
+    });
+  }
+
+  // ---------- headline numbers and findings ----------
   function renderHeadline() {
-    var q1 = rows("q1_concentration").filter(function (r) { return r.top_pct_of_creators === 20; })[0];
-    document.getElementById("hero-value").textContent = pct(q1.gmv_share);
-    document.getElementById("hero-detail").textContent = q1.n_creators + " of " + q1.of_total_n + " creators; 90% interval " +
-      pct(q1.ci90_low) + " to " + pct(q1.ci90_high) + ". Only " + q1.n_also_top_by_followers + " of them are also top creators by followers.";
+    var q1 = first(wrows("q1_concentration"), function (r) { return r.top_pct_of_creators === 20; });
+    document.getElementById("kpi-hero").textContent = pct(q1.gmv_share);
+    document.getElementById("kpi-hero-detail").textContent = q1.n_creators + " of " + q1.of_total_n + " creators. 90% interval " +
+      pct(q1.ci90_low) + " to " + pct(q1.ci90_high) + ".";
+    var rr = first(wrows("q2_tier_ratios"), function (r) { return r.metric === "gmv_per_follower" && r.comparison === "Nano / Mid"; });
+    document.getElementById("kpi-ratio").textContent = ratio(rr.ratio_of_medians);
+    document.getElementById("kpi-ratio-detail").textContent = "Ratio of medians. 90% interval " + interval(rr.ci90_low, rr.ci90_high, ratio) + ".";
+    var post = first(wrows("q4_posting_spearman"), function (r) { return r.group === "All main tiers" && r.y === "gmv_30d_usd"; });
+    document.getElementById("kpi-post").textContent = "ρ " + rho(post.spearman_rho);
+    document.getElementById("kpi-post-detail").textContent = "Spearman, all tiers. 90% interval " + interval(post.ci90_low, post.ci90_high, rho) + ".";
+    var comm = first(wrows("q5_spearman"), function (r) { return r.x === "avg_commission_rate" && r.y === "gmv_30d_usd"; });
+    document.getElementById("kpi-comm").textContent = "ρ " + rho(comm.spearman_rho);
+    document.getElementById("kpi-comm-detail").textContent = "Spearman, all tiers. 90% interval " + interval(comm.ci90_low, comm.ci90_high, rho) + ".";
+
     var ov = rows("sample_overview").filter(function (r) { return r.in_main_comparison; });
-    document.getElementById("tile-n").textContent = ov.reduce(function (s, r) { return s + r.n; }, 0);
-    document.getElementById("tile-n-detail").textContent = ov.map(function (r) { return r.n + " " + r.tier; }).join(", ");
-    var post = rows("q4_posting_spearman").filter(function (r) { return r.group === "All main tiers" && r.y === "gmv_30d_usd"; })[0];
-    document.getElementById("tile-post").textContent = "ρ = " + rho(post.spearman_rho);
-    var comm = rows("q5_spearman").filter(function (r) { return r.x === "avg_commission_rate" && r.y === "gmv_30d_usd"; })[0];
-    document.getElementById("tile-comm").textContent = "ρ = " + rho(comm.spearman_rho);
+    var total = ov.reduce(function (s, r) { return s + r.n; }, 0);
+    document.getElementById("pill-n").textContent = total + " creators: " + ov.map(function (r) { return r.tier + " " + r.n; }).join(", ");
+    document.getElementById("pill-window").textContent = win === "dec"
+      ? "28 days to 8-10 Dec 2026 (includes Black Friday)" : "October re-read: 1-28 Oct 2026";
+  }
+  function renderFindings() {
+    var ol = document.getElementById("findings");
+    ol.textContent = "";
+    var q1 = first(rows("q1_concentration"), function (r) { return r.top_pct_of_creators === 20; });
+    var g = {};
+    rows("q2_efficiency_by_tier").forEach(function (r) { g[r.metric + "|" + r.tier] = r.median; });
+    var post = rows("q4_posting_spearman").filter(function (r) { return r.group === "All main tiers"; });
+    var pTot = first(post, function (r) { return r.y === "gmv_30d_usd"; }), pPer = first(post, function (r) { return r.y === "gmv_per_video"; });
+    var q5 = rows("q5_spearman");
+    var price = first(q5, function (r) { return r.x === "avg_product_price_usd" && r.y === "gmv_30d_usd"; });
+    var comm = first(q5, function (r) { return r.x === "avg_commission_rate" && r.y === "gmv_30d_usd"; });
+    var items = [
+      ["A few creators earn most of the GMV: the top 20% earned " + pct(q1.gmv_share) + ", and only " + q1.n_also_top_by_followers +
+       " of those " + q1.n_creators + " are also among the " + q1.n_creators + " with the most followers.", "#concentration"],
+      ["Smaller creators earn far more per follower (median Nano " + usd(g["gmv_per_follower|Nano"]) + ", Mid " + usd(g["gmv_per_follower|Mid"]) +
+       "), but per 1,000 views Mid converts at least as well (" + usd(g["gpm|Mid"]) + " vs Nano " + usd(g["gpm|Nano"]) + ").", "#tiers"],
+      ["Posting more goes with more GMV (ρ " + rho(pTot.spearman_rho) + ") but with less GMV per video (ρ " + rho(pPer.spearman_rho) + ").", "#drivers"],
+      ["Higher-priced products go with higher GMV (ρ " + rho(price.spearman_rho) + "); commission rate shows no link (ρ " + rho(comm.spearman_rho) + ").", "#drivers"]
+    ];
+    items.forEach(function (it, i) {
+      var li = h("li");
+      li.appendChild(h("span", "n", String(i + 1)));
+      var d = h("div");
+      d.appendChild(document.createTextNode(it[0] + " "));
+      var a = h("a", null, "See chart");
+      a.href = it[1];
+      d.appendChild(a);
+      li.appendChild(d);
+      ol.appendChild(li);
+    });
   }
 
+  // ---------- window (December / October) ----------
+  function renderWindowChrome() {
+    document.querySelectorAll("#win-seg button").forEach(function (b) {
+      b.setAttribute("aria-checked", b.getAttribute("data-win") === win ? "true" : "false");
+    });
+    document.querySelectorAll("[data-win-badge]").forEach(function (b) { b.textContent = win === "dec" ? "Dec 2026" : "Oct 2026"; });
+    var banner = document.getElementById("oct-banner");
+    if (win === "oct") {
+      var s = rows("oct_sellers_by_tier");
+      var all = first(s, function (r) { return r.tier === "All main tiers"; });
+      var byTier = s.filter(function (r) { return TIERS.indexOf(r.tier) >= 0; }).map(function (r) { return r.tier + " " + r.n_with_oct_gmv; }).join(", ");
+      banner.textContent = "October re-read: the same " + all.n + " creators, 1-28 October 2026, a window without Black Friday. Only " +
+        all.n_with_oct_gmv + " sold anything (" + byTier + "), so tier results use those " + all.n_with_oct_gmv +
+        "; the concentration curve uses all " + all.n + ". GPM and content types exist for December only.";
+      banner.hidden = false;
+    } else banner.hidden = true;
+    var note = document.getElementById("bench-note");
+    note.textContent = "Compared with the December sample: 70 top-selling audio creators in a window that includes Black Friday. A placement, not a forecast." +
+      (win === "oct" ? " October is not used here: too few creators sold in each tier." : "");
+  }
+  function initWindow() {
+    document.querySelectorAll("#win-seg button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (win === b.getAttribute("data-win")) return;
+        win = b.getAttribute("data-win");
+        conc.k = null;
+        renderAll();
+      });
+      b.addEventListener("keydown", function (evt) {
+        if (evt.key !== "ArrowRight" && evt.key !== "ArrowLeft") return;
+        var other = document.querySelector('#win-seg button:not([data-win="' + b.getAttribute("data-win") + '"])');
+        other.click(); other.focus(); evt.preventDefault();
+      });
+    });
+  }
+
+  // ---------- tier filter ----------
+  function renderChips() {
+    var box = document.getElementById("tier-chips");
+    box.textContent = "";
+    TIERS.forEach(function (t) {
+      var b = h("button", "chip");
+      b.type = "button";
+      b.setAttribute("aria-pressed", selected[t] ? "true" : "false");
+      b.appendChild(h("span", "check", selected[t] ? "✓" : ""));
+      var sw = h("span", "swatch");
+      sw.style.background = "var(" + TIER_VAR[t] + ")";
+      b.appendChild(sw);
+      b.appendChild(document.createTextNode(t + " "));
+      b.appendChild(h("small", null, TIER_SHORT[t]));
+      b.title = selected[t] ? "Hide " + t : "Show " + t;
+      b.addEventListener("click", function () {
+        selected[t] = !selected[t];
+        renderChips();
+        renderTierCharts();
+        renderLoo();
+        document.querySelectorAll(".slot").forEach(fillSlot);
+        box.querySelectorAll("button")[TIERS.indexOf(t)].focus();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  // ---------- help popovers ----------
+  document.querySelectorAll(".info[data-help]").forEach(function (b) {
+    b.setAttribute("aria-controls", b.getAttribute("data-help"));
+    b.addEventListener("click", function () {
+      var p = document.getElementById(b.getAttribute("data-help"));
+      var open = p.hidden;
+      p.hidden = !open;
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+
+  // ---------- data and method ----------
+  function renderMethod() {
+    var dl = document.getElementById("method");
+    dl.textContent = "";
+    DATA.context.split("\n").forEach(function (line) {
+      var i = line.indexOf(": ");
+      if (i < 0) return;
+      var wrap = h("div");
+      wrap.appendChild(h("dt", null, line.slice(0, i)));
+      wrap.appendChild(h("dd", null, line.slice(i + 2)));
+      dl.appendChild(wrap);
+    });
+  }
   function renderTableList() {
     var list = document.getElementById("table-list");
     list.textContent = "";
@@ -809,16 +1556,10 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
       var d = document.createElement("details");
       d.id = "table-" + name;
       var s = document.createElement("summary");
-      var c = document.createElement("code");
-      c.textContent = name;
-      s.appendChild(c);
+      s.appendChild(h("code", null, name));
       d.appendChild(s);
-      var note = document.createElement("p");
-      note.className = "note";
-      note.textContent = T[name].note;
-      d.appendChild(note);
-      var wrap = document.createElement("div");
-      wrap.className = "tscroll";
+      d.appendChild(h("p", "note", T[name].note));
+      var wrap = h("div", "tscroll");
       wrap.appendChild(tableEl(name));
       d.appendChild(wrap);
       list.appendChild(d);
@@ -835,39 +1576,18 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
     d.scrollIntoView({ block: "start" });
   }
 
-  // ---------- tier filter ----------
-  function renderChips() {
-    var box = document.getElementById("tier-chips");
-    box.textContent = "";
-    TIERS.forEach(function (t) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "chip";
-      b.setAttribute("aria-pressed", selected[t] ? "true" : "false");
-      var check = document.createElement("span");
-      check.className = "check";
-      check.textContent = selected[t] ? "✓" : "";
-      var sw = document.createElement("span");
-      sw.className = "swatch";
-      sw.style.background = "var(" + TIER_VAR[t] + ")";
-      b.appendChild(check);
-      b.appendChild(sw);
-      b.appendChild(document.createTextNode(t + " "));
-      var small = document.createElement("span");
-      small.style.color = "var(--ink-2)";
-      small.style.fontSize = "12px";
-      small.textContent = TIER_RANGE[t].replace(" followers", "");
-      b.appendChild(small);
-      b.title = selected[t] ? "Hide " + t : "Show " + t;
-      b.addEventListener("click", function () {
-        selected[t] = !selected[t];
-        renderChips();
-        renderTierSection();
-        box.querySelectorAll("button")[TIERS.indexOf(t)].focus();
-      });
-      box.appendChild(b);
-      box.appendChild(document.createTextNode(" "));
-    });
+  // ---------- navigation highlight ----------
+  function initScrollSpy() {
+    var links = Array.prototype.slice.call(document.querySelectorAll("#nav a"));
+    var sections = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+    function update() {
+      var y = window.scrollY + 90, current = 0;
+      sections.forEach(function (s, i) { if (s && s.offsetTop <= y) current = i; });
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = sections.length - 1;
+      links.forEach(function (a, i) { if (i === current) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    update();
   }
 
   // ---------- theme ----------
@@ -901,9 +1621,8 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
   var answerBox = document.getElementById("ask-answer");
   var sugBox = document.getElementById("ask-suggest");
   SUGGESTIONS.forEach(function (q) {
-    var b = document.createElement("button");
+    var b = h("button", null, q);
     b.type = "button";
-    b.textContent = q;
     b.addEventListener("click", function () { askInput.value = q; updateCount(); askInput.focus(); });
     sugBox.appendChild(b);
   });
@@ -913,7 +1632,7 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
     askBtn.disabled = true;
     askInput.disabled = true;
     document.getElementById("ask-fineprint").textContent =
-      "Ask the data is not connected in this copy of the page. The tables below hold everything it would answer from.";
+      "Ask the data is not connected in this copy of the page. The tables under Data and method hold everything it would answer from.";
   }
   function showAnswer(text, tables) {
     answerBox.hidden = false;
@@ -921,13 +1640,11 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
     answerBox.textContent = text;
     var known = (tables || []).filter(function (n) { return Object.prototype.hasOwnProperty.call(T, n); });
     if (known.length) {
-      var c = document.createElement("div");
-      c.className = "cites";
-      c.appendChild(document.createTextNode("Based on: "));
+      var c = h("div", "cites");
+      c.appendChild(document.createTextNode("Based on:"));
       known.forEach(function (n) {
-        var a = document.createElement("a");
+        var a = h("a", null, n);
         a.href = "#table-" + n;
-        a.textContent = n;
         c.appendChild(a);
       });
       answerBox.appendChild(c);
@@ -959,14 +1676,32 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
 
   // ---------- boot ----------
   function renderAll() {
+    renderWindowChrome();
+    renderHeadline();
     renderChips();
-    renderTierSection();
-    renderAllSection();
+    renderConcentration();
+    renderTierCharts();
+    renderPooledCharts();
+    renderTakeaways();
+    renderBenchmark();
+    renderLoo();
+    document.querySelectorAll(".slot").forEach(fillSlot);
+    var oct = document.getElementById("oct-table");
+    oct.textContent = "";
+    oct.appendChild(tableEl("oct_pool_comparison", {
+      columns: ["group", "gmv_window", "n", "top20pct_gmv_share", "median_gmv_per_follower_Nano", "median_gmv_per_follower_Micro", "median_gmv_per_follower_Mid", "nano_to_micro_ratio"]
+    }));
   }
-  renderHeadline();
+  var looRange = document.getElementById("loo-range");
+  looRange.addEventListener("input", function () { loo.stop = +looRange.value; updateLoo(); });
+  initWindow();
+  initBenchInputs();
+  renderFindings();
+  renderMethod();
   renderTableList();
   syncThemeBtn();
   renderAll();
+  initScrollSpy();
   openTableFromHash();
   window.addEventListener("hashchange", openTableFromHash);
   document.addEventListener("click", function (e) {
@@ -978,7 +1713,7 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
     if (window.innerWidth === lastW) return;
     lastW = window.innerWidth;
     clearTimeout(timer);
-    timer = setTimeout(function () { renderTierSection(); renderAllSection(); }, 120);
+    timer = setTimeout(function () { renderConcentration(); renderTierCharts(); renderPooledCharts(); renderBenchmark(); renderLoo(); }, 120);
   });
 })();
 </script>

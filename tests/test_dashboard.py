@@ -56,13 +56,27 @@ def test_worker_url_is_inserted_and_off_by_default(tables):
     assert 'var WORKER_URL = "https://a.example/";' in bd.build_page(tables, 'https://a.example/"')
 
 
-def test_worker_bundle_lists_every_table(tables):
+def test_worker_bundle_lists_every_table_except_page_only(tables):
     js = bd.build_worker_tables(tables)
     names = json.loads(re.search(r"export const TABLE_NAMES = (\[.*?\]);", js).group(1))
-    assert names == list(tables)
+    assert names == [n for n in tables if n not in bd.PAGE_ONLY]
     text = json.loads(re.search(r"export const TABLES_TEXT = (\".*\");", js).group(1))
-    for name in tables:
+    for name in names:
         assert f"## {name}\n" in text
+    for name in bd.PAGE_ONLY:
+        assert f"## {name}\n" not in text
+
+
+def test_concentration_curve_has_no_amounts(tables):
+    for name in ("q1_concentration_curve", "oct_q1_concentration_curve"):
+        curve = tables[name]
+        assert curve["columns"] == ["rank", "creator_share", "cum_gmv_share"]
+        assert len(curve["rows"]) == 70
+        shares = [r[2] for r in curve["rows"]]
+        assert shares == sorted(shares) and abs(shares[-1] - 1) < 1e-9
+    q1 = {r[0]: r[3] for r in tables["q1_concentration"]["rows"]}
+    curve = tables["q1_concentration_curve"]["rows"]
+    assert curve[13][2] == q1[20]  # top 14 of 70 creators = the published top-20% share
 
 
 def test_no_creator_handle_reaches_the_page_or_worker(tables):

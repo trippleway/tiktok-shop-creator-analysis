@@ -391,6 +391,13 @@ Claude Code 先根據**真實數據的結果**寫草稿，再由 Brett 修改。
 > - 成本控管：每天上限 100 題（KV 計數）、問題最多 300 字、只接受 GitHub Pages 網域的請求。
 > - 檔案：`src/build_dashboard.py` 從彙總表產生 `docs/index.html` 和 `worker/src/tables.js`。設定步驟寫在 `worker/README.md`。
 > - `oct_price_definition_check`（GMV / units，也就是 AOV）不放進 dashboard 和 Ask，理由同 2026-12-09 決定 AOV 不放進報告。
+>
+> **✅ 改版（2026-12-12，Brett 決定）**：依 UX for the Masses〈10 guidelines for great Dashboard design〉重做版面（左側導覽、總覽在前、細節往下、圖表旁的 i 按鈕放說明），並加四個互動區塊：
+> - **集中度曲線拖曳**：新增公開表 `q1_concentration_curve` 和 `oct_q1_concentration_curve`（Brett 同意）。只有排名、創作者占比和累積 GMV 占比，沒有金額、沒有帳號。只放網頁，不給 Worker（`PAGE_ONLY`），所以已部署的 Worker 不用為它重新部署。
+> - **創作者定位器**：輸入粉絲數和 28 天 GMV，對照該層級 12 月的四分位數。只做定位，不做預測。
+> - **十二月 / 十月切換**：只換成已公開的 `oct_` 表。十月沒有 GPM 和內容類型，就顯示「十月沒有這項資料」，不拿十二月的數字補。每張卡片的結論句兩個月份各寫一份，都對過表。
+> - **拿掉任一位創作者**：只用 `robustness_leave_one_out` 的最小、全樣本、最大三個值，滑桿只停在這三點，不插值。
+> - 順帶修正：`oct_q1_concentration` 的說明原本寫「25 位十月有 GMV 的創作者」，實際是全部 70 位。
 
 ---
 

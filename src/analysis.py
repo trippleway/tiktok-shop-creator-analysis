@@ -197,6 +197,16 @@ def pareto_curve(df: pd.DataFrame) -> pd.DataFrame:
     )
 
 
+def concentration_curve(df: pd.DataFrame) -> pd.DataFrame:
+    """Public version of the Pareto curve: rank and cumulative shares only, no GMV amounts.
+
+    Creators are ranked by GMV (largest first), so the table shows the shape of the
+    distribution without revealing any creator or any dollar figure.
+    """
+    curve = pareto_curve(df)
+    return _round(curve, {"creator_share": 4, "cum_gmv_share": 3})
+
+
 def q1_concentration(df: pd.DataFrame) -> pd.DataFrame:
     """Share of total GMV from the top 10% / 20% / 50% of creators."""
     curve = pareto_curve(df)
@@ -582,6 +592,7 @@ def run_analysis(metrics: pd.DataFrame, screening: pd.DataFrame | None = None) -
     sample = main_sample(metrics)
     tables = {
         "q1_concentration": q1_with_ci(sample),
+        "q1_concentration_curve": concentration_curve(sample),
         "q2_efficiency_by_tier": q2_with_ci(sample),
         "q2_tier_ratios": q2_tier_ratios(sample),
         "q3_live_share_by_tier": q3_with_ci(sample),
