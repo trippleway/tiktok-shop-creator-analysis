@@ -370,7 +370,7 @@ Claude Code 先根據**真實數據的結果**寫草稿，再由 Brett 修改。
 
 **驗收**：報告裡的每一個數字，都能在 `reports/summary_tables/` 找到出處。用 `python -m src.check_report` 自動核對（每個數字對應到哪張表、哪一格都列在 `src/check_report.py`），`pytest` 也會跑這項檢查。改報告數字時要同步更新那份清單。
 
-### Phase 5：GitHub 整理（半天）
+### Phase 5：GitHub 整理（半天）（已完成，Brett 2026-12-12 驗收通過；公開 repo：https://github.com/trippleway/tiktok-shop-creator-analysis）
 - `README.md`（英文）：專案目的、研究問題、方法、主要發現（放 2 到 3 張最重要的圖）、限制、怎麼執行
 - 確認 `data/raw/creators.csv` 和 `data/processed/` 沒有被 commit
 - 確認 repo 裡找不到任何合成資料產生的結果被當成真實結果
@@ -384,6 +384,13 @@ Claude Code 先根據**真實數據的結果**寫草稿，再由 Brett 修改。
 - 只能根據 `reports/summary_tables/` 的彙總表回答，每個回答都要標出引用哪張表
 - 問題超出資料範圍（例如問因果、問沒收集的品類）就拒答
 - 不可以把 API key 放進前端；部署方式（Cloudflare Worker 中繼 / 訪客自帶 key / Claude artifact）待 Brett 決定
+
+> **✅ 實作決定（2026-12-12）**：
+> - 部署方式：**Cloudflare Worker 中繼**（Brett 決定）。API key 由 Brett 自己用 `wrangler secret put` 存進 Worker，Claude 不碰 key；費用由 Brett 的帳號支付。
+> - 模型：`claude-haiku-5-5`，low effort。
+> - 成本控管：每天上限 100 題（KV 計數）、問題最多 300 字、只接受 GitHub Pages 網域的請求。
+> - 檔案：`src/build_dashboard.py` 從彙總表產生 `docs/index.html` 和 `worker/src/tables.js`。設定步驟寫在 `worker/README.md`。
+> - `oct_price_definition_check`（GMV / units，也就是 AOV）不放進 dashboard 和 Ask，理由同 2026-12-09 決定 AOV 不放進報告。
 
 ---
 

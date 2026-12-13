@@ -1,0 +1,17 @@
+# Cloudflare Worker for "Ask the data". See worker/README.md for setup.
+# The Claude API key is NOT in this file: set it with `npx wrangler secret put ANTHROPIC_API_KEY`.
+name = "ask-creator-data"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Only pages on these origins may call the Worker (comma-separated, no trailing slash).
+ALLOWED_ORIGINS = "https://trippleway.github.io"
+# Maximum questions answered per UTC day, across all visitors.
+DAILY_CAP = "100"
+
+[[kv_namespaces]]
+binding = "ASK_COUNTER"
+# Replace with the id printed by `npx wrangler kv namespace create ASK_COUNTER`.
+id = "REPLACE_WITH_KV_NAMESPACE_ID"

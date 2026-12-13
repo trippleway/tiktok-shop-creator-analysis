@@ -4,6 +4,8 @@ What separates high-GMV creators from the rest, and what can a Creator Manager d
 
 **Read the report:** [Creator Growth Playbook](reports/creator_growth_playbook.md)
 
+**Interactive dashboard:** [trippleway.github.io/tiktok-shop-creator-analysis](https://trippleway.github.io/tiktok-shop-creator-analysis/). Filter the results by tier, read every summary table, or ask a question in plain English. Claude answers "Ask the data" questions from the summary tables only and names the tables it used.
+
 ## Key findings
 
 - **A few creators drive most of the GMV.** The top 20% of creators ranked by GMV (14 of 70) produced 75% of GMV (90% CI 67% to 79%). Only 2 of these 14 are also among the 14 creators with the most followers.
@@ -66,11 +68,15 @@ src/
   october_check.py             October re-read of the same creators
   october_pool.py              October-list pool check
   check_report.py              ties report numbers to the tables
+  build_dashboard.py           builds the dashboard and the Ask the data tables
+  dashboard_template.html      dashboard page template
   make_synthetic.py            synthetic test data (development only)
 data/
   collection_log.md            how the data was collected
   raw/creators_template.csv    blank input template (real data is git-ignored)
   sample/                      synthetic test data, every row marked SYNTHETIC
+docs/index.html                interactive dashboard (GitHub Pages; aggregates only)
+worker/                        Cloudflare Worker for "Ask the data" (setup in worker/README.md)
 tests/                         pytest suite
 run_all.py                     runs the whole pipeline
 DEV_GUIDE.md                   development plan and decisions (in Chinese)
@@ -97,3 +103,9 @@ python -m pytest -q
 ```
 
 With the real data in `data/raw/` (not included), `python run_all.py --data data/raw/creators.csv` rebuilds every table and chart, and `python -m src.check_report` confirms the report still matches them. The pipeline refuses to mix synthetic and real rows.
+
+Rebuild the dashboard from the summary tables:
+
+```bash
+python -m src.build_dashboard
+```

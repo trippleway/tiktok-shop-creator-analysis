@@ -1,0 +1,16 @@
+{
+  "name": "ask-creator-data",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker relay for the dashboard's \"Ask the data\" box",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}
