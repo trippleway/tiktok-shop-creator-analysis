@@ -71,11 +71,16 @@ button, input, textarea { font: inherit; color: inherit; }
 .brand-title { font-weight: 650; font-size: 14px; line-height: 1.2; }
 .brand-sub { color: var(--ink-2); font-size: 12px; }
 .nav { display: flex; flex-direction: column; gap: 2px; }
-.nav-label { color: var(--ink-2); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 10px 10px 4px; }
-.nav a { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 8px; text-decoration: none; color: var(--ink-2); font-size: 14px; }
-.nav a:hover { background: var(--hover); color: var(--ink); }
-.nav a[aria-current="true"] { background: var(--active); color: var(--ink); font-weight: 600; }
-.nav .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.5; flex: none; }
+/* Group labels: small, spaced capitals with a rule above, so they read as headings, not links */
+.nav-label { color: var(--ink-2); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 14px 10px 6px; margin-top: 8px; border-top: 1px solid var(--grid); }
+.nav-label:first-child { margin-top: 0; border-top: 0; padding-top: 4px; }
+/* Links: full-size dark text with a marker, so they read as clickable */
+.nav a { position: relative; display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 500; }
+.nav a:hover { background: var(--hover); }
+.nav a[aria-current="true"] { background: var(--active); font-weight: 650; }
+.nav a[aria-current="true"]::before { content: ""; position: absolute; left: -14px; top: 7px; bottom: 7px; width: 3px; border-radius: 0 3px 3px 0; background: var(--ink); }
+.nav .dot { width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid var(--ink-2); flex: none; }
+.nav a[aria-current="true"] .dot { background: var(--ink); border-color: var(--ink); }
 .side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
 .side-foot a { color: var(--ink-2); text-decoration: none; padding: 2px 6px; }
 .side-foot a:hover { color: var(--ink); text-decoration: underline; }
@@ -248,6 +253,7 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
   .nav { flex-direction: row; overflow-x: auto; width: 100%; order: 3; }
   .nav-label { display: none; }
   .nav a { white-space: nowrap; }
+  .nav a[aria-current="true"]::before { display: none; }
   .side-foot { margin: 0 0 0 auto; flex-direction: row; align-items: center; }
   .side-foot .links { display: none; }
   .controlbar, .banner { padding-left: 16px; padding-right: 16px; }
