@@ -10,7 +10,7 @@
 | Tool used | FastMoss (Pro plan), Creator Search > Top Selling |
 | Collection date(s) | 2026-12-08 (screening) |
 | Region / market | US only |
-| Category | audio_electronics (headphones, speakers, microphones; music accessories included) — tool path: <!-- e.g., Phones & Electronics > Audio & Video --> |
+| Category | audio_electronics (headphones, speakers, microphones; music accessories included) — tool path: Phones & Electronics > Audio & Video, 10 subcategories checked (Earphones & Headphones, Speakers, Microphones, MP3 & MP4 Players, CD & DVD Players, Voice Recorders, Radio & Cassette Players, Amplifiers & Mixers, AV Receivers, Audio & Video Accessories); left out: Walkie Talkies, Projectors, Home Cinema Systems |
 | Data window | FastMoss "Last 28 days" (fields keep the `_30d` names; window is 28 days) |
 | Collected by | Claude via Brett's browser session, following the rules below; Brett spot-checks |
 
@@ -37,12 +37,12 @@
   - Fallback (no per-product GMV available): >= 3 of top-5 products by GMV are audio; `audio_gmv_share` left blank, `notes` = `top5: 3/5 audio`
   - Counts as audio: headphones, earbuds, speakers, microphones, audio interfaces, music accessories (cables, tuners, etc.)
   - Does not count: phones, chargers, computer peripherals; ambiguous items judged by main use and noted
-  - # creators judged by fallback rule: <!-- -->
+  - # creators judged by fallback rule: 0. Every creator had list-page audio GMV and Total GMV, so `audio_gmv_share` is filled for all 72 rows.
 - Tier filter: FastMoss "Total followers" preset buckets (<10K, 10K-100K, 100K-1M, >1M). Final tier is assigned in code from the recorded `followers` value, so boundary cases follow the code, not the tool.
 - Nano rule: the tool's <10K bucket includes creators under 1K followers. When the interval lands on a creator with < 1,000 followers, skip them and log it below as `followers < 1K`. Keep counting the interval from the skipped position; do not restart the count.
-- Creators skipped and why: <!-- e.g., position 7 skipped: no 30-day activity; position 12 skipped: followers < 1K -->
+- Creators skipped and why: none. Selection was made from the list of qualifiers, and no creator in `screening_qualified.csv` (141 rows), the original sample (38) or the expansion (34) has fewer than 1,000 followers, so no selected position had to be skipped.
 
-- Analysis decision: main analysis uses three tiers (Nano, Micro, Mid; n=36). The 2 Macro creators are kept only as case notes, excluded from tier comparisons and Q1.
+- Analysis decision: main analysis uses three tiers (Nano, Micro, Mid). It started at n=36 (12 per tier) and was expanded to n=70 (Nano 24, Micro 24, Mid 22) on 2026-12-10; see section 7. The 2 Macro creators are kept only as case notes, excluded from tier comparisons and Q1.
 
 ## 4. Field Availability Notes
 
@@ -61,7 +61,7 @@ Detail fields were read from each creator's FastMoss profile page (all panels de
 | `avg_product_price_usd` | Promoted Products List, page 1 (top 5 by units) | Units-weighted mean; price ranges use the midpoint |
 | `avg_commission_rate` | same list | GMV-weighted mean of listed commission ratios |
 | `main_content_type` | derived | live share >= 0.7 → live; <= 0.3 → video; else mixed |
-| `seller_origin` | Top collaborative store's region | All 38 top stores show "United States" → `local` |
+| `seller_origin` | Top collaborative store's region | All 38 top stores in the original sample show "United States" → `local`. After the 2026-12-10 expansion: 71 of 72 `local`, 1 `unknown` |
 
 
 ### Per-video data (for Q7), collected 2026-12-08
@@ -101,7 +101,6 @@ Re-read both profiles on FastMoss (Last 28 days) one day after collection. creat
 - Pages 101+ show placeholder values behind a paywall; never used.
 - A few creators show audio GMV slightly above Total GMV (share > 1.0, e.g., 1.006), due to estimate rounding; kept as-is.
 
-<!-- Anything unusual: tool limits, trial restrictions, inconsistent numbers, category fallback (A → B) and why. -->
 
 ## 7. Sample Expansion and Product Re-check, 2026-12-10
 
