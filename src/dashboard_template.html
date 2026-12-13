@@ -136,6 +136,16 @@ h3 { font-size: 15px; margin: 0; font-weight: 650; }
 .findings .n { width: 22px; height: 22px; border-radius: 50%; background: var(--active); display: grid; place-items: center; font-size: 12px; font-weight: 650; }
 .findings a { color: var(--ink-2); font-size: 13px; white-space: nowrap; }
 
+/* Recommendations */
+.recs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.rec { padding-top: 16px; }
+.rec-num { width: 28px; height: 28px; border-radius: 8px; background: var(--ink); color: var(--surface); display: grid; place-items: center; font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+.rec h3 { font-size: 16px; line-height: 1.35; margin-bottom: 10px; }
+.rec dl { margin: 0; font-size: 14px; }
+.rec dt { color: var(--ink-2); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 12px; }
+.rec dd { margin: 3px 0 0; }
+.findings strong { font-weight: 650; }
+
 /* Cards */
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 18px 14px; min-width: 0; box-shadow: var(--shadow); position: relative; }
@@ -243,6 +253,7 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
 
 @media (max-width: 1100px) {
   .kpis { grid-template-columns: 1fr 1fr; }
+  .recs { grid-template-columns: 1fr; }
   .tool { grid-template-columns: 1fr; }
 }
 @media (max-width: 960px) {
@@ -285,6 +296,7 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
   <nav class="nav" id="nav">
     <div class="nav-label">Summary</div>
     <a href="#overview">Overview</a>
+    <a href="#recommendations">Recommendations</a>
     <div class="nav-label">Explore</div>
     <a href="#concentration">Who earns the GMV</a>
     <a href="#tiers">Compare tiers</a>
@@ -314,8 +326,8 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
   <div class="ctl">
     <span class="ctl-label" id="win-label">Data window</span>
     <div class="seg" role="radiogroup" aria-labelledby="win-label" id="win-seg">
-      <button type="button" role="radio" aria-checked="true" data-win="dec">December</button>
-      <button type="button" role="radio" aria-checked="false" data-win="oct">October re-read</button>
+      <button type="button" role="radio" aria-checked="true" data-win="dec">Dec 2026 (main)</button>
+      <button type="button" role="radio" aria-checked="false" data-win="oct">Oct 2026 (check)</button>
     </div>
   </div>
 </div>
@@ -328,36 +340,85 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
   <h1>What separates high-GMV creators from the rest?</h1>
   <p class="lede">US TikTok Shop creators who mainly sell audio electronics, compared by follower tier. Every number is an aggregate from the project's summary tables; no creator-level data is shown.</p>
   <div class="pills">
-    <span class="pill" id="pill-n"></span>
-    <span class="pill" id="pill-window"></span>
+    <span class="pill" id="pill-n">{{n_creators}} creators: {{tier_counts}}</span>
+    <span class="pill" id="pill-window">28 days to 8-10 Dec 2026 (includes Black Friday)</span>
     <span class="pill">Source: FastMoss estimates, not official TikTok data</span>
   </div>
   <div class="kpis">
     <a class="kpi hero" href="#concentration">
       <div class="label">Share of GMV earned by the top 20% of creators</div>
-      <div class="value" id="kpi-hero"></div>
-      <div class="detail" id="kpi-hero-detail"></div>
+      <div class="value" id="kpi-hero">{{q1_share}}</div>
+      <div class="detail" id="kpi-hero-detail">{{q1_k}} of {{q1_n}} creators. 90% interval {{q1_ci}}.</div>
     </a>
     <a class="kpi" href="#tiers">
       <div class="label">GMV per follower, Nano vs Mid</div>
-      <div class="value" id="kpi-ratio"></div>
-      <div class="detail" id="kpi-ratio-detail"></div>
+      <div class="value" id="kpi-ratio">{{ratio_nano_mid}}</div>
+      <div class="detail" id="kpi-ratio-detail">Ratio of medians. 90% interval {{ratio_ci}}.</div>
     </a>
     <a class="kpi" href="#drivers">
       <div class="label">Videos posted vs GMV</div>
-      <div class="value" id="kpi-post"></div>
-      <div class="detail" id="kpi-post-detail"></div>
+      <div class="value" id="kpi-post">ρ {{post_rho}}</div>
+      <div class="detail" id="kpi-post-detail">Spearman, all tiers. 90% interval {{post_ci}}.</div>
     </a>
     <a class="kpi" href="#drivers">
       <div class="label">Commission rate vs GMV</div>
-      <div class="value" id="kpi-comm"></div>
-      <div class="detail" id="kpi-comm-detail"></div>
+      <div class="value" id="kpi-comm">ρ {{comm_rho}}</div>
+      <div class="detail" id="kpi-comm-detail">Spearman, all tiers. 90% interval {{comm_ci}}.</div>
     </a>
   </div>
   <div class="card wide" style="margin-top:16px">
     <div class="card-head"><h3>Main findings</h3><span class="badge">December sample</span></div>
-    <p class="sub">Each finding links to the chart behind it.</p>
-    <ol class="findings" id="findings"></ol>
+    <p class="sub">One number per finding. Each links to the chart behind it.</p>
+    <ol class="findings" id="findings">
+      <li><span class="n">1</span><div><strong>The top 20% of creators earned {{q1_share}} of GMV.</strong> Only {{q1_overlap}} of those {{q1_k}} are also among the {{q1_k}} creators with the most followers. <a href="#concentration">See chart</a></div></li>
+      <li><span class="n">2</span><div><strong>Nano creators earn {{ratio_nano_mid}} as much GMV per follower as Mid</strong> (median {{gpf_nano}} vs {{gpf_mid}}), yet per 1,000 views Mid converts at least as well ({{gpm_mid}} vs {{gpm_nano}}). <a href="#tiers">See chart</a></div></li>
+      <li><span class="n">3</span><div><strong>More posts go with more GMV (ρ {{post_rho}})</strong>, but with less GMV per video (ρ {{post_pv_rho}}). <a href="#drivers">See chart</a></div></li>
+      <li><span class="n">4</span><div><strong>Commission rate shows no link with GMV (ρ {{comm_rho}})</strong>; higher-priced products go with higher GMV (ρ {{price_rho}}). <a href="#drivers">See chart</a></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="recommendations" class="block">
+  <div class="eyebrow">Summary</div>
+  <h2>If I were the Creator Manager</h2>
+  <p class="section-note">Three programs for growing Mid-tier creators, each tied to the evidence above. The data show associations, not causes, so each one is set up as a test with a comparison group.</p>
+  <div class="recs">
+    <article class="card rec">
+      <div class="rec-num">1</div>
+      <h3>Run a shoppable-cadence program for Mid creators</h3>
+      <dl>
+        <dt>Evidence</dt>
+        <dd>Mid creators convert views well (GPM {{gpm_mid}}, above Micro's {{gpm_micro}}) but earn only {{gpf_mid}} per follower, suggesting much of their audience is not reached by shoppable content. Across creators, more posts go with more GMV (ρ {{post_rho}}), though not confirmed within Mid alone (ρ {{post_mid_rho}}, interval {{post_mid_ci}}). <a href="#tiers">Charts</a></dd>
+        <dt>Track</dt>
+        <dd>Shoppable videos per week, GMV per follower, GPM, GMV per video (to catch diminishing returns).</dd>
+        <dt>How</dt>
+        <dd>A 4-week program for Mid creators who post little: a weekly shoppable-video target, product samples and a content brief. Compare with similar Mid creators outside the program.</dd>
+      </dl>
+    </article>
+    <article class="card rec">
+      <div class="rec-num">2</div>
+      <h3>Manage the portfolio by GPM and output, not followers</h3>
+      <dl>
+        <dt>Evidence</dt>
+        <dd>The top {{q1_k}} creators by GMV earned {{q1_share}} of it, and only {{q1_overlap}} of them are among the {{q1_k}} with the most followers. Within Mid alone, the middle half of creators runs from {{gpm_mid_q25}} to {{gpm_mid_q75}} GPM. <a href="#concentration">Chart</a></dd>
+        <dt>Track</dt>
+        <dd>Share of GMV from the top 20%, creators moving into the top group each month, GPM and posting volume per creator.</dd>
+        <dt>How</dt>
+        <dd>Give the top group dedicated support (early product access, campaign slots). Flag Mid creators with high GPM but low output as breakout candidates for program 1. Use lighter, scalable programs for the long tail.</dd>
+      </dl>
+    </article>
+    <article class="card rec">
+      <div class="rec-num">3</div>
+      <h3>Test product and format before raising commission</h3>
+      <dl>
+        <dt>Evidence</dt>
+        <dd>Commission rate shows no link with GMV (ρ {{comm_rho}}, interval {{comm_ci}}), while higher-priced products go with higher GMV (ρ {{price_rho}}, interval {{price_ci}}). No content format clearly beats unboxing/review yet. <a href="#drivers">Charts</a></dd>
+        <dt>Track</dt>
+        <dd>GMV per video, GPM, commission cost per $1 of GMV.</dd>
+        <dt>How</dt>
+        <dd>Before offering higher commission, give Mid creators a higher-priced audio product and a format test: the same product in a demo video and a review video, then compare GMV per 1,000 views.</dd>
+      </dl>
+    </article>
   </div>
 </section>
 
@@ -1434,38 +1495,6 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
     document.getElementById("pill-window").textContent = win === "dec"
       ? "28 days to 8-10 Dec 2026 (includes Black Friday)" : "October re-read: 1-28 Oct 2026";
   }
-  function renderFindings() {
-    var ol = document.getElementById("findings");
-    ol.textContent = "";
-    var q1 = first(rows("q1_concentration"), function (r) { return r.top_pct_of_creators === 20; });
-    var g = {};
-    rows("q2_efficiency_by_tier").forEach(function (r) { g[r.metric + "|" + r.tier] = r.median; });
-    var post = rows("q4_posting_spearman").filter(function (r) { return r.group === "All main tiers"; });
-    var pTot = first(post, function (r) { return r.y === "gmv_30d_usd"; }), pPer = first(post, function (r) { return r.y === "gmv_per_video"; });
-    var q5 = rows("q5_spearman");
-    var price = first(q5, function (r) { return r.x === "avg_product_price_usd" && r.y === "gmv_30d_usd"; });
-    var comm = first(q5, function (r) { return r.x === "avg_commission_rate" && r.y === "gmv_30d_usd"; });
-    var items = [
-      ["A few creators earn most of the GMV: the top 20% earned " + pct(q1.gmv_share) + ", and only " + q1.n_also_top_by_followers +
-       " of those " + q1.n_creators + " are also among the " + q1.n_creators + " with the most followers.", "#concentration"],
-      ["Smaller creators earn far more per follower (median Nano " + usd(g["gmv_per_follower|Nano"]) + ", Mid " + usd(g["gmv_per_follower|Mid"]) +
-       "), but per 1,000 views Mid converts at least as well (" + usd(g["gpm|Mid"]) + " vs Nano " + usd(g["gpm|Nano"]) + ").", "#tiers"],
-      ["Posting more goes with more GMV (ρ " + rho(pTot.spearman_rho) + ") but with less GMV per video (ρ " + rho(pPer.spearman_rho) + ").", "#drivers"],
-      ["Higher-priced products go with higher GMV (ρ " + rho(price.spearman_rho) + "); commission rate shows no link (ρ " + rho(comm.spearman_rho) + ").", "#drivers"]
-    ];
-    items.forEach(function (it, i) {
-      var li = h("li");
-      li.appendChild(h("span", "n", String(i + 1)));
-      var d = h("div");
-      d.appendChild(document.createTextNode(it[0] + " "));
-      var a = h("a", null, "See chart");
-      a.href = it[1];
-      d.appendChild(a);
-      li.appendChild(d);
-      ol.appendChild(li);
-    });
-  }
-
   // ---------- window (December / October) ----------
   function renderWindowChrome() {
     document.querySelectorAll("#win-seg button").forEach(function (b) {
@@ -1700,7 +1729,6 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
   looRange.addEventListener("input", function () { loo.stop = +looRange.value; updateLoo(); });
   initWindow();
   initBenchInputs();
-  renderFindings();
   renderMethod();
   renderTableList();
   syncThemeBtn();

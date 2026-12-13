@@ -22,6 +22,8 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -123,6 +125,116 @@ def load_tables(tables_dir: Path = TABLES_DIR) -> dict[str, dict]:
     return tables
 
 
+# ---------------------------------------------------------------------------
+# Numbers written straight into the HTML ({{token}} in the template), so the
+# headline figures, findings and recommendations can be read without
+# JavaScript (link previews, search engines, text-only readers). The page's
+# JavaScript uses the same formats, so both show the same text.
+# ---------------------------------------------------------------------------
+
+
+def _half_up(value: float, places: int = 0) -> Decimal:
+    return Decimal(str(value)).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
+
+
+def fmt_pct(v: float) -> str:
+    p = v * 100
+    if p == 0:
+        return "0%"
+    return f"{_half_up(p, 1)}%" if abs(p) < 10 else f"{_half_up(p)}%"
+
+
+def fmt_usd(v: float) -> str:
+    a = abs(v)
+    if a >= 1000:
+        return f"${int(_half_up(v)):,}"
+    if a >= 10:
+        return f"${_half_up(v)}"
+    if a >= 0.1:
+        return f"${_half_up(v, 2)}"
+    return "$" + f"{float(f'{v:.2g}'):g}"
+
+
+def fmt_rho(v: float) -> str:
+    return ("\u2212" if v < 0 else "") + f"{_half_up(abs(v), 2)}"
+
+
+def fmt_ratio(v: float) -> str:
+    return (f"{_half_up(v, 1)}" if v >= 10 else f"{_half_up(v, 2)}") + "\u00d7"
+
+
+def _rows(tables: dict, name: str) -> list[dict]:
+    t = tables[name]
+    return [dict(zip(t["columns"], r)) for r in t["rows"]]
+
+
+def _one(rows: list[dict], **match) -> dict:
+    found = [r for r in rows if all(r.get(k) == v for k, v in match.items())]
+    if len(found) != 1:
+        raise ValueError(f"Expected one row matching {match}, found {len(found)}")
+    return found[0]
+
+
+def page_numbers(tables: dict) -> dict[str, str]:
+    """December headline numbers for the static parts of the page."""
+    q1 = _one(_rows(tables, "q1_concentration"), top_pct_of_creators=20)
+    eff = _rows(tables, "q2_efficiency_by_tier")
+    gpf = {t: _one(eff, metric="gmv_per_follower", tier=t) for t in ("Nano", "Micro", "Mid")}
+    gpm = {t: _one(eff, metric="gpm", tier=t) for t in ("Nano", "Micro", "Mid")}
+    ratio = _one(_rows(tables, "q2_tier_ratios"), metric="gmv_per_follower", comparison="Nano / Mid")
+    post = _rows(tables, "q4_posting_spearman")
+    post_all = _one(post, group="All main tiers", y="gmv_30d_usd")
+    post_pv = _one(post, group="All main tiers", y="gmv_per_video")
+    post_mid = _one(post, group="Mid", y="gmv_30d_usd")
+    q5 = _rows(tables, "q5_spearman")
+    price = _one(q5, x="avg_product_price_usd", y="gmv_30d_usd")
+    comm = _one(q5, x="avg_commission_rate", y="gmv_30d_usd")
+    q7_all_include_1 = all(not r["interval_excludes_1"] for r in _rows(tables, "q7_ratio_vs_unboxing"))
+    if not q7_all_include_1:
+        raise ValueError("Recommendation 3 says no content type stands out; q7_ratio_vs_unboxing no longer agrees")
+    if post_mid["ci90_low"] > 0:
+        raise ValueError("Recommendation 1 says the posting link is not confirmed within Mid; q4 no longer agrees")
+    ov = [r for r in _rows(tables, "sample_overview") if r["in_main_comparison"]]
+    return {
+        "n_creators": str(sum(r["n"] for r in ov)),
+        "tier_counts": ", ".join(f"{r['tier']} {r['n']}" for r in ov),
+        "q1_share": fmt_pct(q1["gmv_share"]),
+        "q1_k": str(q1["n_creators"]),
+        "q1_n": str(q1["of_total_n"]),
+        "q1_overlap": str(q1["n_also_top_by_followers"]),
+        "q1_ci": f"{fmt_pct(q1['ci90_low'])} to {fmt_pct(q1['ci90_high'])}",
+        "gpf_nano": fmt_usd(gpf["Nano"]["median"]),
+        "gpf_mid": fmt_usd(gpf["Mid"]["median"]),
+        "gpm_nano": fmt_usd(gpm["Nano"]["median"]),
+        "gpm_micro": fmt_usd(gpm["Micro"]["median"]),
+        "gpm_mid": fmt_usd(gpm["Mid"]["median"]),
+        "gpm_mid_q25": fmt_usd(gpm["Mid"]["q25"]),
+        "gpm_mid_q75": fmt_usd(gpm["Mid"]["q75"]),
+        "ratio_nano_mid": fmt_ratio(ratio["ratio_of_medians"]),
+        "ratio_ci": f"{fmt_ratio(ratio['ci90_low'])} to {fmt_ratio(ratio['ci90_high'])}",
+        "post_rho": fmt_rho(post_all["spearman_rho"]),
+        "post_ci": f"{fmt_rho(post_all['ci90_low'])} to {fmt_rho(post_all['ci90_high'])}",
+        "post_pv_rho": fmt_rho(post_pv["spearman_rho"]),
+        "post_mid_rho": fmt_rho(post_mid["spearman_rho"]),
+        "post_mid_ci": f"{fmt_rho(post_mid['ci90_low'])} to {fmt_rho(post_mid['ci90_high'])}",
+        "price_rho": fmt_rho(price["spearman_rho"]),
+        "price_ci": f"{fmt_rho(price['ci90_low'])} to {fmt_rho(price['ci90_high'])}",
+        "comm_rho": fmt_rho(comm["spearman_rho"]),
+        "comm_ci": f"{fmt_rho(comm['ci90_low'])} to {fmt_rho(comm['ci90_high'])}",
+    }
+
+
+TOKEN = re.compile(r"\{\{(\w+)\}\}")
+
+
+def fill_numbers(html: str, numbers: dict[str, str]) -> str:
+    def sub(m):
+        if m.group(1) not in numbers:
+            raise ValueError(f"Unknown page number {{{{{m.group(1)}}}}}")
+        return numbers[m.group(1)]
+    return TOKEN.sub(sub, html)
+
+
 def _json_for_script(obj) -> str:
     """JSON that is safe inside a <script> element."""
     text = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
@@ -137,6 +249,8 @@ def build_page(tables: dict, worker_url: str = "") -> str:
     html = TEMPLATE.read_text(encoding="utf-8")
     if html.count(DATA_MARKER) != 1 or html.count(WORKER_URL_MARKER) != 1:
         raise ValueError("Template must contain each marker exactly once")
+    if TOKEN.search(html):
+        html = fill_numbers(html, page_numbers(tables))
     html = html.replace(DATA_MARKER, _json_for_script(page_data))
     return html.replace(WORKER_URL_MARKER, worker_url.replace('"', ""))
 

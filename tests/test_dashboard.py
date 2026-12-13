@@ -43,9 +43,9 @@ def test_page_embeds_the_tables_unchanged(tables):
     assert [str(v) for v in q1["rows"][1]] == rows[2]
 
 
-def test_page_data_cannot_break_out_of_its_script_tag():
+def test_page_data_cannot_break_out_of_its_script_tag(tables):
     fake = {"x": {"note": "</script><script>alert(1)</script>", "columns": ["a"], "rows": [["<b>&"]], "csv": ""}}
-    html = bd.build_page(fake)
+    html = bd.build_page({**tables, **fake})
     data_block = html.split('<script id="dashboard-data" type="application/json">', 1)[1].split("</script>", 1)[0]
     assert "<" not in data_block and ">" not in data_block
     assert _page_data(html)["tables"]["x"]["note"] == fake["x"]["note"]
@@ -88,3 +88,22 @@ def test_no_creator_handle_reaches_the_page_or_worker(tables):
     outputs = (bd.build_page(tables) + bd.build_worker_tables(tables)).lower()
     leaked = sorted(h for h in handles if len(h) >= 4 and h in outputs)
     assert leaked == []
+
+
+def test_headline_numbers_are_in_the_html_without_javascript(tables):
+    html = bd.build_page(tables)
+    assert "{{" not in html and "}}" not in html.split("<script", 1)[0]
+    static = html.split('<script id="dashboard-data"', 1)[0]
+    q1 = next(r for r in tables["q1_concentration"]["rows"] if r[0] == 20)
+    share = bd.fmt_pct(q1[3])
+    assert f"The top 20% of creators earned {share} of GMV." in static
+    assert f'<div class="value" id="kpi-hero">{share}</div>' in static
+    assert "If I were the Creator Manager" in static
+
+
+def test_number_formats_match_the_page_script():
+    assert bd.fmt_pct(0.75) == "75%" and bd.fmt_pct(0.033) == "3.3%" and bd.fmt_pct(0) == "0%"
+    assert bd.fmt_usd(115.115) == "$115" and bd.fmt_usd(1.6259) == "$1.63" and bd.fmt_usd(0.0209) == "$0.021"
+    assert bd.fmt_usd(4247.5) == "$4,248" and bd.fmt_usd(0.2) == "$0.20"
+    assert bd.fmt_rho(-0.04) == "\u22120.04" and bd.fmt_rho(0.4) == "0.40"
+    assert bd.fmt_ratio(77.86) == "77.9\u00d7" and bd.fmt_ratio(9.57) == "9.57\u00d7"
