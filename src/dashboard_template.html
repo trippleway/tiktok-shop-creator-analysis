@@ -72,15 +72,13 @@ button, input, textarea { font: inherit; color: inherit; }
 .brand-sub { color: var(--ink-2); font-size: 12px; }
 .nav { display: flex; flex-direction: column; gap: 2px; }
 /* Group labels: small, spaced capitals with a rule above, so they read as headings, not links */
-.nav-label { color: var(--ink-2); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 14px 10px 6px; margin-top: 8px; border-top: 1px solid var(--grid); }
+.nav-label { color: var(--ink-2); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 14px 10px 6px; margin-top: 10px; border-top: 1px solid var(--axis); }
 .nav-label:first-child { margin-top: 0; border-top: 0; padding-top: 4px; }
 /* Links: full-size dark text with a marker, so they read as clickable */
-.nav a { position: relative; display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 500; }
+.nav a { position: relative; display: block; padding: 7px 10px 7px 14px; border-radius: 8px; text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 500; }
 .nav a:hover { background: var(--hover); }
 .nav a[aria-current="true"] { background: var(--active); font-weight: 650; }
 .nav a[aria-current="true"]::before { content: ""; position: absolute; left: -14px; top: 7px; bottom: 7px; width: 3px; border-radius: 0 3px 3px 0; background: var(--ink); }
-.nav .dot { width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid var(--ink-2); flex: none; }
-.nav a[aria-current="true"] .dot { background: var(--ink); border-color: var(--ink); }
 .side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
 .side-foot a { color: var(--ink-2); text-decoration: none; padding: 2px 6px; }
 .side-foot a:hover { color: var(--ink); text-decoration: underline; }
@@ -286,17 +284,17 @@ footer { margin-top: 48px; color: var(--ink-2); font-size: 13px; border-top: 1px
   </div>
   <nav class="nav" id="nav">
     <div class="nav-label">Summary</div>
-    <a href="#overview"><span class="dot"></span>Overview</a>
+    <a href="#overview">Overview</a>
     <div class="nav-label">Explore</div>
-    <a href="#concentration"><span class="dot"></span>Who earns the GMV</a>
-    <a href="#tiers"><span class="dot"></span>Compare tiers</a>
-    <a href="#drivers"><span class="dot"></span>What goes with GMV</a>
+    <a href="#concentration">Who earns the GMV</a>
+    <a href="#tiers">Compare tiers</a>
+    <a href="#drivers">What goes with GMV</a>
     <div class="nav-label">Tools</div>
-    <a href="#benchmark"><span class="dot"></span>Benchmark a creator</a>
-    <a href="#ask"><span class="dot"></span>Ask the data</a>
+    <a href="#benchmark">Benchmark a creator</a>
+    <a href="#ask">Ask the data</a>
     <div class="nav-label">Trust</div>
-    <a href="#robustness"><span class="dot"></span>Robustness</a>
-    <a href="#data"><span class="dot"></span>Data and method</a>
+    <a href="#robustness">Robustness</a>
+    <a href="#data">Data and method</a>
   </nav>
   <div class="side-foot">
     <div class="links">
