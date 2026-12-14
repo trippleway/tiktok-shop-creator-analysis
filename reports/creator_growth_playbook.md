@@ -1,6 +1,6 @@
 # Creator Growth Playbook: US TikTok Shop Audio Creators
 
-*Draft, December 2026. Exploratory analysis of third-party estimates; every number below comes from `reports/summary_tables/`.*
+*December 2026. Exploratory analysis of third-party estimates; every number below comes from `reports/summary_tables/`.*
 
 ## Executive Summary
 
